@@ -1,0 +1,604 @@
+INFO - train - Running command 'train'
+INFO - train - Started run with ID "112"
+{'exp_name': 'default', 'display': True, 'restore_fp': 'results/sacred/April_1tar_1.5rule_6obs_30000_updaterate20_8_epoch30/models', 'save_name': '', 'save_rate': 100, 'scenario_name': 'pursuit', 'num_episodes': 30000, 'max_episode_len': 200, 'good_policy': 'maddpg', 'adv_policy': 'maddpg', 'lr': 0.01, 'gamma': 0.95, 'batch_size': 1024, 'num_layers': 2, 'num_units': 128, 'update_rate': 100, 'critic_zero_if_done': False, 'buff_size': 1000000.0, 'tau': 0.01, 'hard_max': False, 'priori_replay': False, 'alpha': 0.6, 'beta': 0.5, 'use_target_action': True, 'policy_update_rate': 1, 'critic_action_noise_stddev': 0.0, 'action_noise_clip': 0.5, 'entropy_coeff': 0.05, 'num_atoms': 51, 'min_val': -400, 'max_val': 0, 'seed': 912485759}
+2024-04-24 19:16:37.976965: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN)to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2024-04-24 19:16:37.983147: I tensorflow/core/platform/profile_utils/cpu_utils.cc:104] CPU Frequency: 3600000000 Hz
+2024-04-24 19:16:37.983476: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x55f7007239d0 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2024-04-24 19:16:37.983493: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version
+2024-04-24 19:16:38.049674: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.050059: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x55f6fe8e0710 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2024-04-24 19:16:38.050070: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA GeForce GTX 1080 Ti, Compute Capability 6.1
+2024-04-24 19:16:38.050199: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.050523: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1716] Found device 0 with properties: 
+pciBusID: 0000:01:00.0 name: NVIDIA GeForce GTX 1080 Ti computeCapability: 6.1
+coreClock: 1.645GHz coreCount: 28 deviceMemorySize: 10.91GiB deviceMemoryBandwidth: 451.17GiB/s
+2024-04-24 19:16:38.050544: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-04-24 19:16:38.050562: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+2024-04-24 19:16:38.050574: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcufft.so.10
+2024-04-24 19:16:38.050585: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcurand.so.10
+2024-04-24 19:16:38.050596: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusolver.so.10
+2024-04-24 19:16:38.050618: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusparse.so.10
+2024-04-24 19:16:38.050643: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+2024-04-24 19:16:38.050684: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.051012: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.051305: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1858] Adding visible gpu devices: 0
+2024-04-24 19:16:38.051325: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-04-24 19:16:38.441144: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1257] Device interconnect StreamExecutor with strength 1 edge matrix:
+2024-04-24 19:16:38.441173: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1263]      0 
+2024-04-24 19:16:38.441184: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1276] 0:   N 
+2024-04-24 19:16:38.441352: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.441751: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 19:16:38.442115: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1402] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 9858 MB memory) -> physical GPU (device: 0, name: NVIDIA GeForce GTX 1080 Ti, pci bus id: 0000:01:00.0, compute capability: 6.1)
+predict_target:[array([-3.       ,  1.0531699, -3.       ,  1.0531699, -3.       ,
+        1.0531699])]
+predict_target:[array([-3.       ,  1.0531699, -3.       ,  1.0531699, -3.       ,
+        1.0531699])]
+predict_target:[array([-3.       ,  1.0531699, -3.       ,  1.0531699, -3.       ,
+        1.0531699])]
+Using good policy maddpg and adv policy maddpg
+112
+Loading previous state...
+results/sacred/April_1tar_1.5rule_6obs_30000_updaterate20_8_epoch30/models/lstm.h5
+exists!
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+Starting iterations...
+2024-04-24 19:16:39.136524: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+predict_target:[array([-3.        ,  1.61771711, -3.        ,  1.61771711, -3.        ,
+        1.61771711])]
+predict_target:[array([-2.95125   ,  1.60558424, -2.95125   ,  1.60558424, -2.95125   ,
+        1.60558424])]
+predict_target:[array([-2.95125   ,  1.60558424, -2.95125   ,  1.60558424, -2.95125   ,
+        1.60558424])]
+predict_target:[array([-2.95125   ,  1.60558424, -2.95125   ,  1.60558424, -2.95125   ,
+        1.60558424])]
+predict_target:[array([-2.90286563,  1.59354235, -2.90286563,  1.59354235, -2.90286563,
+        1.59354235])]
+predict_target:[array([-2.90286563,  1.59354235, -2.90286563,  1.59354235, -2.90286563,
+        1.59354235])]
+predict_target:[array([-2.90286563,  1.59354235, -2.90286563,  1.59354235, -2.90286563,
+        1.59354235])]
+predict_target:[array([-2.85484413,  1.58159079, -2.85484413,  1.58159079, -2.85484413,
+        1.58159079])]
+predict_target:[array([-2.85484413,  1.58159079, -2.85484413,  1.58159079, -2.85484413,
+        1.58159079])]
+predict_target:[array([-2.85484413,  1.58159079, -2.85484413,  1.58159079, -2.85484413,
+        1.58159079])]
+predict_target:[array([-2.8071828 ,  1.56972886, -2.8071828 ,  1.56972886, -2.8071828 ,
+        1.56972886])]
+predict_target:[array([-2.8071828 ,  1.56972886, -2.8071828 ,  1.56972886, -2.8071828 ,
+        1.56972886])]
+predict_target:[array([-2.8071828 ,  1.56972886, -2.8071828 ,  1.56972886, -2.8071828 ,
+        1.56972886])]
+predict_target:[array([-2.75987893,  1.55795589, -2.75987893,  1.55795589, -2.75987893,
+        1.55795589])]
+predict_target:[array([-2.75987893,  1.55795589, -2.75987893,  1.55795589, -2.75987893,
+        1.55795589])]
+predict_target:[array([-2.75987893,  1.55795589, -2.75987893,  1.55795589, -2.75987893,
+        1.55795589])]
+predict_target:[array([-2.71292984,  1.54627122, -2.71292984,  1.54627122, -2.71292984,
+        1.54627122])]
+2024-04-24 19:16:40.528803: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+predict_target:[array([-2.644424 ,  1.5184575, -2.592741 ,  1.5097893, -2.5496967,
+        1.500151 ], dtype=float32)]
+predict_target:[array([-2.644424 ,  1.5184575, -2.592741 ,  1.5097893, -2.5496967,
+        1.500151 ], dtype=float32)]
+predict_target:[array([-2.5995505,  1.5094308, -2.548601 ,  1.5012873, -2.506196 ,
+        1.4910088], dtype=float32)]
+predict_target:[array([-2.5995505,  1.5094308, -2.548601 ,  1.5012873, -2.506196 ,
+        1.4910088], dtype=float32)]
+predict_target:[array([-2.5995505,  1.5094308, -2.548601 ,  1.5012873, -2.506196 ,
+        1.4910088], dtype=float32)]
+predict_target:[array([-2.554825 ,  1.5003403, -2.5045826,  1.4926885, -2.4627755,
+        1.4818245], dtype=float32)]
+predict_target:[array([-2.554825 ,  1.5003403, -2.5045826,  1.4926885, -2.4627755,
+        1.4818245], dtype=float32)]
+predict_target:[array([-2.554825 ,  1.5003403, -2.5045826,  1.4926885, -2.4627755,
+        1.4818245], dtype=float32)]
+predict_target:[array([-2.510268 ,  1.4911882, -2.4607081,  1.4839946, -2.4194582,
+        1.4725999], dtype=float32)]
+predict_target:[array([-2.510268 ,  1.4911882, -2.4607081,  1.4839946, -2.4194582,
+        1.4725999], dtype=float32)]
+predict_target:[array([-2.510268 ,  1.4911882, -2.4607081,  1.4839946, -2.4194582,
+        1.4725999], dtype=float32)]
+predict_target:[array([-2.4658983,  1.4819754, -2.4169955,  1.4752089, -2.3762658,
+        1.4633371], dtype=float32)]
+predict_target:[array([-2.4658983,  1.4819754, -2.4169955,  1.4752089, -2.3762658,
+        1.4633371], dtype=float32)]
+predict_target:[array([-2.4658983,  1.4819754, -2.4169955,  1.4752089, -2.3762658,
+        1.4633371], dtype=float32)]
+predict_target:[array([-2.421733 ,  1.4727048, -2.3734632,  1.466334 , -2.3332171,
+        1.4540374], dtype=float32)]
+predict_target:[array([-2.421733 ,  1.4727048, -2.3734632,  1.466334 , -2.3332171,
+        1.4540374], dtype=float32)]
+predict_target:[array([-2.421733 ,  1.4727048, -2.3734632,  1.466334 , -2.3332171,
+        1.4540374], dtype=float32)]
+predict_target:[array([-2.3777866,  1.4633784, -2.3301263,  1.4573736, -2.2903306,
+        1.4447032], dtype=float32)]
+predict_target:[array([-2.3777866,  1.4633784, -2.3301263,  1.4573736, -2.2903306,
+        1.4447032], dtype=float32)]
+predict_target:[array([-2.3777866,  1.4633784, -2.3301263,  1.4573736, -2.2903306,
+        1.4447032], dtype=float32)]
+predict_target:[array([-2.3340728,  1.4539995, -2.2869992,  1.448332 , -2.2476223,
+        1.4353371], dtype=float32)]
+predict_target:[array([-2.3340728,  1.4539995, -2.2869992,  1.448332 , -2.2476223,
+        1.4353371], dtype=float32)]
+predict_target:[array([-2.3340728,  1.4539995, -2.2869992,  1.448332 , -2.2476223,
+        1.4353371], dtype=float32)]
+predict_target:[array([-2.2906034,  1.4445714, -2.2440941,  1.4392134, -2.2051067,
+        1.425941 ], dtype=float32)]
+predict_target:[array([-2.2906034,  1.4445714, -2.2440941,  1.4392134, -2.2051067,
+        1.425941 ], dtype=float32)]
+predict_target:[array([-2.2906034,  1.4445714, -2.2440941,  1.4392134, -2.2051067,
+        1.425941 ], dtype=float32)]
+predict_target:[array([-2.247389 ,  1.435097 , -2.2014234,  1.4300224, -2.162798 ,
+        1.4165175], dtype=float32)]
+predict_target:[array([-2.247389 ,  1.435097 , -2.2014234,  1.4300224, -2.162798 ,
+        1.4165175], dtype=float32)]
+predict_target:[array([-2.247389 ,  1.435097 , -2.2014234,  1.4300224, -2.162798 ,
+        1.4165175], dtype=float32)]
+predict_target:[array([-2.204439 ,  1.4255806, -2.1589959,  1.4207639, -2.1207078,
+        1.4070694], dtype=float32)]
+predict_target:[array([-2.204439 ,  1.4255806, -2.1589959,  1.4207639, -2.1207078,
+        1.4070694], dtype=float32)]
+predict_target:[array([-2.204439 ,  1.4255806, -2.1589959,  1.4207639, -2.1207078,
+        1.4070694], dtype=float32)]
+predict_target:[array([-2.1617618,  1.4160261, -2.116821 ,  1.4114429, -2.0788476,
+        1.3975997], dtype=float32)]
+predict_target:[array([-2.1617618,  1.4160261, -2.116821 ,  1.4114429, -2.0788476,
+        1.3975997], dtype=float32)]
+predict_target:[array([-2.1617618,  1.4160261, -2.116821 ,  1.4114429, -2.0788476,
+        1.3975997], dtype=float32)]
+predict_target:[array([-2.1193635,  1.4064375, -2.074906 ,  1.4020644, -2.0372264,
+        1.3881108], dtype=float32)]
+predict_target:[array([-2.1193635,  1.4064375, -2.074906 ,  1.4020644, -2.0372264,
+        1.3881108], dtype=float32)]
+predict_target:[array([-2.1193635,  1.4064375, -2.074906 ,  1.4020644, -2.0372264,
+        1.3881108], dtype=float32)]
+predict_target:[array([-2.077251 ,  1.3968188, -2.0332587,  1.3926343, -1.9958541,
+        1.3786056], dtype=float32)]
+predict_target:[array([-2.077251 ,  1.3968188, -2.0332587,  1.3926343, -1.9958541,
+        1.3786056], dtype=float32)]
+predict_target:[array([-2.077251 ,  1.3968188, -2.0332587,  1.3926343, -1.9958541,
+        1.3786056], dtype=float32)]
+predict_target:[array([-2.0354285,  1.3871744, -1.9918833,  1.3831576, -1.9547372,
+        1.3690873], dtype=float32)]
+predict_target:[array([-2.0354285,  1.3871744, -1.9918833,  1.3831576, -1.9547372,
+        1.3690873], dtype=float32)]
+predict_target:[array([-2.0354285,  1.3871744, -1.9918833,  1.3831576, -1.9547372,
+        1.3690873], dtype=float32)]
+predict_target:[array([-1.9939009,  1.3775084, -1.9507855,  1.3736396, -1.913883 ,
+        1.3595588], dtype=float32)]
+predict_target:[array([-1.9939009,  1.3775084, -1.9507855,  1.3736396, -1.913883 ,
+        1.3595588], dtype=float32)]
+predict_target:[array([-1.9939009,  1.3775084, -1.9507855,  1.3736396, -1.913883 ,
+        1.3595588], dtype=float32)]
+predict_target:[array([-1.9526707,  1.3678257, -1.9099692,  1.364086 , -1.8732971,
+        1.3500235], dtype=float32)]
+predict_target:[array([-1.9526707,  1.3678257, -1.9099692,  1.364086 , -1.8732971,
+        1.3500235], dtype=float32)]
+predict_target:[array([-1.9526707,  1.3678257, -1.9099692,  1.364086 , -1.8732971,
+        1.3500235], dtype=float32)]
+predict_target:[array([-1.9099853,  1.3627915, -1.8672283,  1.3573552, -1.8304936,
+        1.3440583], dtype=float32)]
+predict_target:[array([-1.9099853,  1.3627915, -1.8672283,  1.3573552, -1.8304936,
+        1.3440583], dtype=float32)]
+predict_target:[array([-1.9099853,  1.3627915, -1.8672283,  1.3573552, -1.8304936,
+        1.3440583], dtype=float32)]
+predict_target:[array([-1.8671293,  1.3607998, -1.8244435,  1.3535415, -1.787531 ,
+        1.3409585], dtype=float32)]
+predict_target:[array([-1.8671293,  1.3607998, -1.8244435,  1.3535415, -1.787531 ,
+        1.3409585], dtype=float32)]
+predict_target:[array([-1.8671293,  1.3607998, -1.8244435,  1.3535415, -1.787531 ,
+        1.3409585], dtype=float32)]
+predict_target:[array([-1.8243587,  1.3603885, -1.7819597,  1.3518139, -1.744938 ,
+        1.3396442], dtype=float32)]
+predict_target:[array([-1.8243587,  1.3603885, -1.7819597,  1.3518139, -1.744938 ,
+        1.3396442], dtype=float32)]
+predict_target:[array([-1.8243587,  1.3603885, -1.7819597,  1.3518139, -1.744938 ,
+        1.3396442], dtype=float32)]
+predict_target:[array([-1.7817311,  1.3604813, -1.7397375,  1.3512523, -1.7027804,
+        1.3392498], dtype=float32)]
+predict_target:[array([-1.7817311,  1.3604813, -1.7397375,  1.3512523, -1.7027804,
+        1.3392498], dtype=float32)]
+predict_target:[array([-1.7817311,  1.3604813, -1.7397375,  1.3512523, -1.7027804,
+        1.3392498], dtype=float32)]
+predict_target:[array([-1.739128 ,  1.3604531, -1.6975286,  1.3510922, -1.6608491,
+        1.3391647], dtype=float32)]
+predict_target:[array([-1.739128 ,  1.3604531, -1.6975286,  1.3510922, -1.6608491,
+        1.3391647], dtype=float32)]
+predict_target:[array([-1.739128 ,  1.3604531, -1.6975286,  1.3510922, -1.6608491,
+        1.3391647], dtype=float32)]
+predict_target:[array([-1.6965014,  1.3603511, -1.6552775,  1.3508469, -1.6188767,
+        1.3390251], dtype=float32)]
+predict_target:[array([-1.6965014,  1.3603511, -1.6552775,  1.3508469, -1.6188767,
+        1.3390251], dtype=float32)]
+predict_target:[array([-1.6965014,  1.3603511, -1.6552775,  1.3508469, -1.6188767,
+        1.3390251], dtype=float32)]
+predict_target:[array([-1.6536791,  1.3601729, -1.6128081,  1.3505098, -1.5766898,
+        1.3388298], dtype=float32)]
+predict_target:[array([-1.6536791,  1.3601729, -1.6128081,  1.3505098, -1.5766898,
+        1.3388298], dtype=float32)]
+predict_target:[array([-1.6536791,  1.3601729, -1.6128081,  1.3505098, -1.5766898,
+        1.3388298], dtype=float32)]
+predict_target:[array([-1.6126407,  1.3589207, -1.5723368,  1.3496112, -1.5365201,
+        1.3377945], dtype=float32)]
+predict_target:[array([-1.6126407,  1.3589207, -1.5723368,  1.3496112, -1.5365201,
+        1.3377945], dtype=float32)]
+predict_target:[array([-1.6126407,  1.3589207, -1.5723368,  1.3496112, -1.5365201,
+        1.3377945], dtype=float32)]
+predict_target:[array([-1.5858439,  1.3486937, -1.5477228,  1.3437413, -1.5124308,
+        1.3296067], dtype=float32)]
+predict_target:[array([-1.5858439,  1.3486937, -1.5477228,  1.3437413, -1.5124308,
+        1.3296067], dtype=float32)]
+predict_target:[array([-1.5858439,  1.3486937, -1.5477228,  1.3437413, -1.5124308,
+        1.3296067], dtype=float32)]
+predict_target:[array([-1.5626341,  1.3299385, -1.5261167,  1.3298541, -1.4918015,
+        1.31379  ], dtype=float32)]
+predict_target:[array([-1.5626341,  1.3299385, -1.5261167,  1.3298541, -1.4918015,
+        1.31379  ], dtype=float32)]
+predict_target:[array([-1.5626341,  1.3299385, -1.5261167,  1.3298541, -1.4918015,
+        1.31379  ], dtype=float32)]
+predict_target:[array([-1.5357598,  1.3056995, -1.4997487,  1.309051 , -1.4665025,
+        1.2924078], dtype=float32)]
+predict_target:[array([-1.5357598,  1.3056995, -1.4997487,  1.309051 , -1.4665025,
+        1.2924078], dtype=float32)]
+predict_target:[array([-1.5357598,  1.3056995, -1.4997487,  1.309051 , -1.4665025,
+        1.2924078], dtype=float32)]
+predict_target:[array([-1.4994712,  1.2801746, -1.4628999,  1.284371 , -1.4304193,
+        1.2686863], dtype=float32)]
+predict_target:[array([-1.4994712,  1.2801746, -1.4628999,  1.284371 , -1.4304193,
+        1.2686863], dtype=float32)]
+predict_target:[array([-1.4994712,  1.2801746, -1.4628999,  1.284371 , -1.4304193,
+        1.2686863], dtype=float32)]
+predict_target:[array([-1.4480865,  1.257423 , -1.4101024,  1.2596189, -1.3779272,
+        1.2461857], dtype=float32)]
+predict_target:[array([-1.4480865,  1.257423 , -1.4101024,  1.2596189, -1.3779272,
+        1.2461857], dtype=float32)]
+predict_target:[array([-1.4480865,  1.257423 , -1.4101024,  1.2596189, -1.3779272,
+        1.2461857], dtype=float32)]
+predict_target:[array([-1.387248 ,  1.2423481, -1.3478028,  1.2407604, -1.315472 ,
+        1.2297862], dtype=float32)]
+predict_target:[array([-1.387248 ,  1.2423481, -1.3478028,  1.2407604, -1.315472 ,
+        1.2297862], dtype=float32)]
+predict_target:[array([-1.387248 ,  1.2423481, -1.3478028,  1.2407604, -1.315472 ,
+        1.2297862], dtype=float32)]
+predict_target:[array([-1.3325813,  1.2333294, -1.2930578,  1.2289723, -1.2601401,
+        1.2189484], dtype=float32)]
+predict_target:[array([-1.3325813,  1.2333294, -1.2930578,  1.2289723, -1.2601401,
+        1.2189484], dtype=float32)]
+predict_target:[array([-1.3325813,  1.2333294, -1.2930578,  1.2289723, -1.2601401,
+        1.2189484], dtype=float32)]
+predict_target:[array([-1.2859122,  1.2271279, -1.2471136,  1.2214371, -1.2137582,
+        1.2114482], dtype=float32)]
+predict_target:[array([-1.2859122,  1.2271279, -1.2471136,  1.2214371, -1.2137582,
+        1.2114482], dtype=float32)]
+predict_target:[array([-1.2859122,  1.2271279, -1.2471136,  1.2214371, -1.2137582,
+        1.2114482], dtype=float32)]
+predict_target:[array([-1.2444619,  1.2213801, -1.2065047,  1.215453 , -1.173132 ,
+        1.2053227], dtype=float32)]
+predict_target:[array([-1.2444619,  1.2213801, -1.2065047,  1.215453 , -1.173132 ,
+        1.2053227], dtype=float32)]
+predict_target:[array([-1.2444619,  1.2213801, -1.2065047,  1.215453 , -1.173132 ,
+        1.2053227], dtype=float32)]
+predict_target:[array([-1.206168 ,  1.215359 , -1.1688427,  1.209661 , -1.1357211,
+        1.1995277], dtype=float32)]
+predict_target:[array([-1.206168 ,  1.215359 , -1.1688427,  1.209661 , -1.1357211,
+        1.1995277], dtype=float32)]
+predict_target:[array([-1.206168 ,  1.215359 , -1.1688427,  1.209661 , -1.1357211,
+        1.1995277], dtype=float32)]
+predict_target:[array([-1.1697193,  1.2092336, -1.1327877,  1.203612 , -1.0999067,
+        1.193619 ], dtype=float32)]
+predict_target:[array([-1.1697193,  1.2092336, -1.1327877,  1.203612 , -1.0999067,
+        1.193619 ], dtype=float32)]
+predict_target:[array([-1.1697193,  1.2092336, -1.1327877,  1.203612 , -1.0999067,
+        1.193619 ], dtype=float32)]
+predict_target:[array([-1.1341914,  1.2030473, -1.097558 ,  1.1974351, -1.0649085,
+        1.1876273], dtype=float32)]
+predict_target:[array([-1.1341914,  1.2030473, -1.097558 ,  1.1974351, -1.0649085,
+        1.1876273], dtype=float32)]
+predict_target:[array([-1.1341914,  1.2030473, -1.097558 ,  1.1974351, -1.0649085,
+        1.1876273], dtype=float32)]
+predict_target:[array([-1.0992223,  1.1968055, -1.0628529,  1.1911839, -1.0304345,
+        1.1815768], dtype=float32)]
+predict_target:[array([-1.0992223,  1.1968055, -1.0628529,  1.1911839, -1.0304345,
+        1.1815768], dtype=float32)]
+predict_target:[array([-1.0992223,  1.1968055, -1.0628529,  1.1911839, -1.0304345,
+        1.1815768], dtype=float32)]
+predict_target:[array([-1.0646818,  1.1905175, -1.0285567,  1.1848775, -0.9963707,
+        1.1754787], dtype=float32)]
+predict_target:[array([-1.0646818,  1.1905175, -1.0285567,  1.1848775, -0.9963707,
+        1.1754787], dtype=float32)]
+predict_target:[array([-1.0646818,  1.1905175, -1.0285567,  1.1848775, -0.9963707,
+        1.1754787], dtype=float32)]
+predict_target:[array([-1.0305037 ,  1.184191  , -0.9946099 ,  1.1785275 , -0.96265715,
+        1.169341  ], dtype=float32)]
+predict_target:[array([-1.0305037 ,  1.184191  , -0.9946099 ,  1.1785275 , -0.96265715,
+        1.169341  ], dtype=float32)]
+predict_target:[array([-1.0305037 ,  1.184191  , -0.9946099 ,  1.1785275 , -0.96265715,
+        1.169341  ], dtype=float32)]
+predict_target:[array([-0.99664915,  1.1778322 , -0.9609768 ,  1.1721424 , -0.92925847,
+        1.1631702 ], dtype=float32)]
+predict_target:[array([-0.99664915,  1.1778322 , -0.9609768 ,  1.1721424 , -0.92925847,
+        1.1631702 ], dtype=float32)]
+predict_target:[array([-0.99664915,  1.1778322 , -0.9609768 ,  1.1721424 , -0.92925847,
+        1.1631702 ], dtype=float32)]
+predict_target:[array([-0.96321416,  1.1702542 , -0.9279074 ,  1.1649332 , -0.89647424,
+        1.155997  ], dtype=float32)]
+predict_target:[array([-0.96321416,  1.1702542 , -0.9279074 ,  1.1649332 , -0.89647424,
+        1.155997  ], dtype=float32)]
+predict_target:[array([-0.96321416,  1.1702542 , -0.9279074 ,  1.1649332 , -0.89647424,
+        1.155997  ], dtype=float32)]
+predict_target:[array([-0.93002784,  1.1618568 , -0.895068  ,  1.1569197 , -0.86393166,
+        1.1480381 ], dtype=float32)]
+predict_target:[array([-0.93002784,  1.1618568 , -0.895068  ,  1.1569197 , -0.86393166,
+        1.1480381 ], dtype=float32)]
+predict_target:[array([-0.93002784,  1.1618568 , -0.895068  ,  1.1569197 , -0.86393166,
+        1.1480381 ], dtype=float32)]
+predict_target:[array([-0.897085  ,  1.153037  , -0.86240554,  1.1483527 , -0.8315489 ,
+        1.1396008 ], dtype=float32)]
+predict_target:[array([-0.897085  ,  1.153037  , -0.86240554,  1.1483527 , -0.8315489 ,
+        1.1396008 ], dtype=float32)]
+predict_target:[array([-0.897085  ,  1.153037  , -0.86240554,  1.1483527 , -0.8315489 ,
+        1.1396008 ], dtype=float32)]
+predict_target:[array([-0.86439294,  1.1440793 , -0.8299315 ,  1.1394798 , -0.79932314,
+        1.1309216 ], dtype=float32)]
+predict_target:[array([-0.86439294,  1.1440793 , -0.8299315 ,  1.1394798 , -0.79932314,
+        1.1309216 ], dtype=float32)]
+predict_target:[array([-0.86439294,  1.1440793 , -0.8299315 ,  1.1394798 , -0.79932314,
+        1.1309216 ], dtype=float32)]
+predict_target:[array([-0.8319643 ,  1.1351589 , -0.7976809 ,  1.1305021 , -0.76728696,
+        1.1221703 ], dtype=float32)]
+predict_target:[array([-0.8319643 ,  1.1351589 , -0.7976809 ,  1.1305021 , -0.76728696,
+        1.1221703 ], dtype=float32)]
+predict_target:[array([-0.8319643 ,  1.1351589 , -0.7976809 ,  1.1305021 , -0.76728696,
+        1.1221703 ], dtype=float32)]
+predict_target:[array([-0.79978037,  1.1263117 , -0.76567364,  1.1215968 , -0.7354951 ,
+        1.1134872 ], dtype=float32)]
+predict_target:[array([-0.79978037,  1.1263117 , -0.76567364,  1.1215968 , -0.7354951 ,
+        1.1134872 ], dtype=float32)]
+predict_target:[array([-0.79978037,  1.1263117 , -0.76567364,  1.1215968 , -0.7354951 ,
+        1.1134872 ], dtype=float32)]
+predict_target:[array([-0.76783806,  1.1175387 , -0.7339071 ,  1.1127646 , -0.70394474,
+        1.1048734 ], dtype=float32)]
+predict_target:[array([-0.76783806,  1.1175387 , -0.7339071 ,  1.1127646 , -0.70394474,
+        1.1048734 ], dtype=float32)]
+predict_target:[array([-0.76783806,  1.1175387 , -0.7339071 ,  1.1127646 , -0.70394474,
+        1.1048734 ], dtype=float32)]
+predict_target:[array([-0.73613507,  1.1088405 , -0.7023793 ,  1.1040068 , -0.67263323,
+        1.0963298 ], dtype=float32)]
+predict_target:[array([-0.73613507,  1.1088405 , -0.7023793 ,  1.1040068 , -0.67263323,
+        1.0963298 ], dtype=float32)]
+predict_target:[array([-0.73613507,  1.1088405 , -0.7023793 ,  1.1040068 , -0.67263323,
+        1.0963298 ], dtype=float32)]
+predict_target:[array([-0.70887554,  1.097571  , -0.6760146 ,  1.0936916 , -0.6464361 ,
+        1.0855553 ], dtype=float32)]
+predict_target:[array([-0.70887554,  1.097571  , -0.6760146 ,  1.0936916 , -0.6464361 ,
+        1.0855553 ], dtype=float32)]
+predict_target:[array([-0.70887554,  1.097571  , -0.6760146 ,  1.0936916 , -0.6464361 ,
+        1.0855553 ], dtype=float32)]
+predict_target:[array([-0.68362015,  1.0841007 , -0.65164155,  1.0812259 , -0.62226164,
+        1.072756  ], dtype=float32)]
+predict_target:[array([-0.68362015,  1.0841007 , -0.65164155,  1.0812259 , -0.62226164,
+        1.072756  ], dtype=float32)]
+predict_target:[array([-0.68362015,  1.0841007 , -0.65164155,  1.0812259 , -0.62226164,
+        1.072756  ], dtype=float32)]
+predict_target:[array([-0.6635766 ,  1.0666353 , -0.6329554 ,  1.0654626 , -0.60371834,
+        1.0562356 ], dtype=float32)]
+predict_target:[array([-0.6635766 ,  1.0666353 , -0.6329554 ,  1.0654626 , -0.60371834,
+        1.0562356 ], dtype=float32)]
+predict_target:[array([-0.6635766 ,  1.0666353 , -0.6329554 ,  1.0654626 , -0.60371834,
+        1.0562356 ], dtype=float32)]
+predict_target:[array([-0.6304705 ,  1.0464672 , -0.59955513,  1.0459387 , -0.5710348 ,
+        1.037311  ], dtype=float32)]
+predict_target:[array([-0.6304705 ,  1.0464672 , -0.59955513,  1.0459387 , -0.5710348 ,
+        1.037311  ], dtype=float32)]
+predict_target:[array([-0.6304705 ,  1.0464672 , -0.59955513,  1.0459387 , -0.5710348 ,
+        1.037311  ], dtype=float32)]
+predict_target:[array([-0.5989878 ,  1.0268071 , -0.56793445,  1.0264616 , -0.53973037,
+        1.0179064 ], dtype=float32)]
+predict_target:[array([-0.5989878 ,  1.0268071 , -0.56793445,  1.0264616 , -0.53973037,
+        1.0179064 ], dtype=float32)]
+predict_target:[array([-0.5989878 ,  1.0268071 , -0.56793445,  1.0264616 , -0.53973037,
+        1.0179064 ], dtype=float32)]
+predict_target:[array([-0.57613236,  1.0071837 , -0.5458955 ,  1.007124  , -0.51751167,
+        0.9980837 ], dtype=float32)]
+predict_target:[array([-0.57613236,  1.0071837 , -0.5458955 ,  1.007124  , -0.51751167,
+        0.9980837 ], dtype=float32)]
+predict_target:[array([-0.57613236,  1.0071837 , -0.5458955 ,  1.007124  , -0.51751167,
+        0.9980837 ], dtype=float32)]
+predict_target:[array([-0.55737686,  0.98662996, -0.528106  ,  0.98672616, -0.49948418,
+        0.97744143], dtype=float32)]
+predict_target:[array([-0.55737686,  0.98662996, -0.528106  ,  0.98672616, -0.49948418,
+        0.97744143], dtype=float32)]
+predict_target:[array([-0.55737686,  0.98662996, -0.528106  ,  0.98672616, -0.49948418,
+        0.97744143], dtype=float32)]
+predict_target:[array([-0.5446181 ,  0.9624584 , -0.5169974 ,  0.9637493 , -0.48818606,
+        0.9538858 ], dtype=float32)]
+predict_target:[array([-0.5446181 ,  0.9624584 , -0.5169974 ,  0.9637493 , -0.48818606,
+        0.9538858 ], dtype=float32)]
+predict_target:[array([-0.5446181 ,  0.9624584 , -0.5169974 ,  0.9637493 , -0.48818606,
+        0.9538858 ], dtype=float32)]
+predict_target:[array([-0.5308753 ,  0.9381819 , -0.50363034,  0.9395375 , -0.4747955 ,
+        0.92995584], dtype=float32)]
+predict_target:[array([-0.5308753 ,  0.9381819 , -0.50363034,  0.9395375 , -0.4747955 ,
+        0.92995584], dtype=float32)]
+predict_target:[array([-0.5308753 ,  0.9381819 , -0.50363034,  0.9395375 , -0.4747955 ,
+        0.92995584], dtype=float32)]
+predict_target:[array([-0.51666886,  0.9147874 , -0.48925048,  0.9156992 , -0.46039453,
+        0.9064971 ], dtype=float32)]
+predict_target:[array([-0.51666886,  0.9147874 , -0.48925048,  0.9156992 , -0.46039453,
+        0.9064971 ], dtype=float32)]
+predict_target:[array([-0.51666886,  0.9147874 , -0.48925048,  0.9156992 , -0.46039453,
+        0.9064971 ], dtype=float32)]
+predict_target:[array([-0.50208247,  0.89232725, -0.47444573,  0.89266247, -0.44553542,
+        0.8837808 ], dtype=float32)]
+predict_target:[array([-0.50208247,  0.89232725, -0.47444573,  0.89266247, -0.44553542,
+        0.8837808 ], dtype=float32)]
+predict_target:[array([-0.50208247,  0.89232725, -0.47444573,  0.89266247, -0.44553542,
+        0.8837808 ], dtype=float32)]
+predict_target:[array([-0.4833253 ,  0.8732327 , -0.45479217,  0.8721519 , -0.4259239 ,
+        0.8641007 ], dtype=float32)]
+predict_target:[array([-0.4833253 ,  0.8732327 , -0.45479217,  0.8721519 , -0.4259239 ,
+        0.8641007 ], dtype=float32)]
+predict_target:[array([-0.4833253 ,  0.8732327 , -0.45479217,  0.8721519 , -0.4259239 ,
+        0.8641007 ], dtype=float32)]
+predict_target:[array([-0.4626218 ,  0.85677034, -0.43343085,  0.8545818 , -0.40464404,
+        0.84715754], dtype=float32)]
+predict_target:[array([-0.4626218 ,  0.85677034, -0.43343085,  0.8545818 , -0.40464404,
+        0.84715754], dtype=float32)]
+predict_target:[array([-0.4626218 ,  0.85677034, -0.43343085,  0.8545818 , -0.40464404,
+        0.84715754], dtype=float32)]
+predict_target:[array([-0.4371456,  0.8445532, -0.4068199,  0.8406899, -0.3782214,
+        0.834262 ], dtype=float32)]
+predict_target:[array([-0.4371456,  0.8445532, -0.4068199,  0.8406899, -0.3782214,
+        0.834262 ], dtype=float32)]
+predict_target:[array([-0.4371456,  0.8445532, -0.4068199,  0.8406899, -0.3782214,
+        0.834262 ], dtype=float32)]
+predict_target:[array([-0.40958703,  0.8354466 , -0.37841523,  0.8302377 , -0.35000145,
+        0.8244841 ], dtype=float32)]
+predict_target:[array([-0.40958703,  0.8354466 , -0.37841523,  0.8302377 , -0.35000145,
+        0.8244841 ], dtype=float32)]
+predict_target:[array([-0.40958703,  0.8354466 , -0.37841523,  0.8302377 , -0.35000145,
+        0.8244841 ], dtype=float32)]
+predict_target:[array([-0.38109747,  0.8280887 , -0.34960124,  0.82211596, -0.32137662,
+        0.8167347 ], dtype=float32)]
+predict_target:[array([-0.38109747,  0.8280887 , -0.34960124,  0.82211596, -0.32137662,
+        0.8167347 ], dtype=float32)]
+predict_target:[array([-0.38109747,  0.8280887 , -0.34960124,  0.82211596, -0.32137662,
+        0.8167347 ], dtype=float32)]
+predict_target:[array([-0.35237333,  0.82153726, -0.3208705 ,  0.8151503 , -0.2928331 ,
+        0.8099635 ], dtype=float32)]
+predict_target:[array([-0.35237333,  0.82153726, -0.3208705 ,  0.8151503 , -0.2928331 ,
+        0.8099635 ], dtype=float32)]
+predict_target:[array([-0.35237333,  0.82153726, -0.3208705 ,  0.8151503 , -0.2928331 ,
+        0.8099635 ], dtype=float32)]
+predict_target:[array([-0.3236175 ,  0.8152604 , -0.29237857,  0.8087879 , -0.26455423,
+        0.8037375 ], dtype=float32)]
+predict_target:[array([-0.3236175 ,  0.8152604 , -0.29237857,  0.8087879 , -0.26455423,
+        0.8037375 ], dtype=float32)]
+predict_target:[array([-0.3236175 ,  0.8152604 , -0.29237857,  0.8087879 , -0.26455423,
+        0.8037375 ], dtype=float32)]
+predict_target:[array([-0.2950694 ,  0.80904794, -0.26409435,  0.80249166, -0.23647939,
+        0.79757595], dtype=float32)]
+predict_target:[array([-0.2950694 ,  0.80904794, -0.26409435,  0.80249166, -0.23647939,
+        0.79757595], dtype=float32)]
+predict_target:[array([-0.2950694 ,  0.80904794, -0.26409435,  0.80249166, -0.23647939,
+        0.79757595], dtype=float32)]
+predict_target:[array([-0.26672658,  0.8028995 , -0.23601554,  0.7962612 , -0.20860603,
+        0.79147804], dtype=float32)]
+predict_target:[array([-0.26672658,  0.8028995 , -0.23601554,  0.7962612 , -0.20860603,
+        0.79147804], dtype=float32)]
+predict_target:[array([-0.26672658,  0.8028995 , -0.23601554,  0.7962612 , -0.20860603,
+        0.79147804], dtype=float32)]
+predict_target:[array([-0.23858672,  0.79681444, -0.20813982,  0.790096  , -0.18093175,
+        0.78544337], dtype=float32)]
+predict_target:[array([-0.23858672,  0.79681444, -0.20813982,  0.790096  , -0.18093175,
+        0.78544337], dtype=float32)]
+predict_target:[array([-0.23858672,  0.79681444, -0.20813982,  0.790096  , -0.18093175,
+        0.78544337], dtype=float32)]
+predict_target:[array([-0.21064769,  0.7907924 , -0.18046504,  0.7839955 , -0.15345421,
+        0.7794714 ], dtype=float32)]
+predict_target:[array([-0.21064769,  0.7907924 , -0.18046504,  0.7839955 , -0.15345421,
+        0.7794714 ], dtype=float32)]
+predict_target:[array([-0.21064769,  0.7907924 , -0.18046504,  0.7839955 , -0.15345421,
+        0.7794714 ], dtype=float32)]
+predict_target:[array([-0.18290707,  0.7848326 , -0.15298899,  0.77795917, -0.12617111,
+        0.77356124], dtype=float32)]
+predict_target:[array([-0.18290707,  0.7848326 , -0.15298899,  0.77795917, -0.12617111,
+        0.77356124], dtype=float32)]
+predict_target:[array([-0.18290707,  0.7848326 , -0.15298899,  0.77795917, -0.12617111,
+        0.77356124], dtype=float32)]
+predict_target:[array([-0.15536277,  0.7789345 , -0.12570965,  0.7719863 , -0.09908025,
+        0.76771235], dtype=float32)]
+predict_target:[array([-0.15536277,  0.7789345 , -0.12570965,  0.7719863 , -0.09908025,
+        0.76771235], dtype=float32)]
+predict_target:[array([-0.15536277,  0.7789345 , -0.12570965,  0.7719863 , -0.09908025,
+        0.76771235], dtype=float32)]
+predict_target:[array([-0.12801255,  0.7730974 , -0.09862489,  0.7660763 , -0.07217941,
+        0.7619239 ], dtype=float32)]
+predict_target:[array([-0.12801255,  0.7730974 , -0.09862489,  0.7660763 , -0.07217941,
+        0.7619239 ], dtype=float32)]
+predict_target:[array([-0.12801255,  0.7730974 , -0.09862489,  0.7660763 , -0.07217941,
+        0.7619239 ], dtype=float32)]
+predict_target:[array([-0.10085465,  0.76732063, -0.07173292,  0.76022834, -0.04546674,
+        0.75619507], dtype=float32)]
+predict_target:[array([-0.10085465,  0.76732063, -0.07173292,  0.76022834, -0.04546674,
+        0.75619507], dtype=float32)]
+predict_target:[array([-0.10085465,  0.76732063, -0.07173292,  0.76022834, -0.04546674,
+        0.75619507], dtype=float32)]
+predict_target:[array([-0.07388675,  0.7616034 , -0.04503166,  0.7544419 , -0.01894011,
+        0.75052506], dtype=float32)]
+predict_target:[array([-0.07388675,  0.7616034 , -0.04503166,  0.7544419 , -0.01894011,
+        0.75052506], dtype=float32)]
+predict_target:[array([-0.07388675,  0.7616034 , -0.04503166,  0.7544419 , -0.01894011,
+        0.75052506], dtype=float32)]
+predict_target:[array([-0.04710707,  0.7559449 , -0.01851933,  0.7487161 ,  0.00740241,
+        0.74491304], dtype=float32)]
+predict_target:[array([-0.04710707,  0.7559449 , -0.01851933,  0.7487161 ,  0.00740241,
+        0.74491304], dtype=float32)]
+predict_target:[array([-0.04710707,  0.7559449 , -0.01851933,  0.7487161 ,  0.00740241,
+        0.74491304], dtype=float32)]
+predict_target:[array([-0.02051369,  0.75034434,  0.00780587,  0.74305016,  0.03356258,
+        0.73935807], dtype=float32)]
+predict_target:[array([-0.02051369,  0.75034434,  0.00780587,  0.74305016,  0.03356258,
+        0.73935807], dtype=float32)]
+predict_target:[array([-0.02051369,  0.75034434,  0.00780587,  0.74305016,  0.03356258,
+        0.73935807], dtype=float32)]
+predict_target:[array([0.00589512, 0.7448008 , 0.03394567, 0.73744315, 0.05954217,
+       0.7338592 ], dtype=float32)]
+predict_target:[array([0.00589512, 0.7448008 , 0.03394567, 0.73744315, 0.05954217,
+       0.7338592 ], dtype=float32)]
+predict_target:[array([0.00589512, 0.7448008 , 0.03394567, 0.73744315, 0.05954217,
+       0.7338592 ], dtype=float32)]
+predict_target:[array([0.03212104, 0.73931354, 0.05990168, 0.73189443, 0.08534281,
+       0.72841555], dtype=float32)]
+predict_target:[array([0.03212104, 0.73931354, 0.05990168, 0.73189443, 0.08534281,
+       0.72841555], dtype=float32)]
+predict_target:[array([0.03212104, 0.73931354, 0.05990168, 0.73189443, 0.08534281,
+       0.72841555], dtype=float32)]
+predict_target:[array([0.0581659 , 0.7338817 , 0.08567554, 0.72640306, 0.11096618,
+       0.72302616], dtype=float32)]
+predict_target:[array([0.0581659 , 0.7338817 , 0.08567554, 0.72640306, 0.11096618,
+       0.72302616], dtype=float32)]
+predict_target:[array([0.0581659 , 0.7338817 , 0.08567554, 0.72640306, 0.11096618,
+       0.72302616], dtype=float32)]
+predict_target:[array([0.08403119, 0.7285042 , 0.11126875, 0.72096807, 0.13641372,
+       0.71768993], dtype=float32)]
+predict_target:[array([0.08403119, 0.7285042 , 0.11126875, 0.72096807, 0.13641372,
+       0.71768993], dtype=float32)]
+predict_target:[array([0.08403119, 0.7285042 , 0.11126875, 0.72096807, 0.13641372,
+       0.71768993], dtype=float32)]
+predict_target:[array([0.10971843, 0.7231803 , 0.13668284, 0.71558875, 0.16168693,
+       0.71240604], dtype=float32)]
+predict_target:[array([0.10971843, 0.7231803 , 0.13668284, 0.71558875, 0.16168693,
+       0.71240604], dtype=float32)]
+predict_target:[array([0.10971843, 0.7231803 , 0.13668284, 0.71558875, 0.16168693,
+       0.71240604], dtype=float32)]
+predict_target:[array([0.13522908, 0.7179088 , 0.16191913, 0.710264  , 0.18678711,
+       0.70717335], dtype=float32)]
+predict_target:[array([0.13522908, 0.7179088 , 0.16191913, 0.710264  , 0.18678711,
+       0.70717335], dtype=float32)]
+predict_target:[array([0.13522908, 0.7179088 , 0.16191913, 0.710264  , 0.18678711,
+       0.70717335], dtype=float32)]
+predict_target:[array([0.16056451, 0.7126889 , 0.18697904, 0.704993  , 0.21171561,
+       0.70199084], dtype=float32)]
+predict_target:[array([0.16056451, 0.7126889 , 0.18697904, 0.704993  , 0.21171561,
+       0.70199084], dtype=float32)]
+predict_target:[array([0.16056451, 0.7126889 , 0.18697904, 0.704993  , 0.21171561,
+       0.70199084], dtype=float32)]
+predict_target:[array([0.18572591, 0.7075196 , 0.21186373, 0.69977486, 0.2364735 ,
+       0.6968576 ], dtype=float32)]
+predict_target:[array([0.18572591, 0.7075196 , 0.21186373, 0.69977486, 0.2364735 ,
+       0.6968576 ], dtype=float32)]
+predict_target:[array([0.18572591, 0.7075196 , 0.21186373, 0.69977486, 0.2364735 ,
+       0.6968576 ], dtype=float32)]

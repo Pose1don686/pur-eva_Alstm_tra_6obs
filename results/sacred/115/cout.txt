@@ -1,0 +1,41 @@
+INFO - train - Running command 'train'
+INFO - train - Started run with ID "115"
+{'exp_name': 'default', 'display': True, 'restore_fp': 'results/sacred/April_1tar_1.5rule_6obs_30000_updaterate20_8_epoch30/models', 'save_name': '', 'save_rate': 100, 'scenario_name': 'pursuit', 'num_episodes': 30000, 'max_episode_len': 200, 'good_policy': 'maddpg', 'adv_policy': 'maddpg', 'lr': 0.01, 'gamma': 0.95, 'batch_size': 1024, 'num_layers': 2, 'num_units': 128, 'update_rate': 100, 'critic_zero_if_done': False, 'buff_size': 1000000.0, 'tau': 0.01, 'hard_max': False, 'priori_replay': False, 'alpha': 0.6, 'beta': 0.5, 'use_target_action': True, 'policy_update_rate': 1, 'critic_action_noise_stddev': 0.0, 'action_noise_clip': 0.5, 'entropy_coeff': 0.05, 'num_atoms': 51, 'min_val': -400, 'max_val': 0, 'seed': 954689321}
+2024-04-24 21:49:00.154244: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN)to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2024-04-24 21:49:00.182740: I tensorflow/core/platform/profile_utils/cpu_utils.cc:104] CPU Frequency: 3600000000 Hz
+2024-04-24 21:49:00.183213: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x55c65725d9d0 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2024-04-24 21:49:00.183234: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version
+2024-04-24 21:49:00.258266: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.258709: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x55c65541a710 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2024-04-24 21:49:00.258725: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA GeForce GTX 1080 Ti, Compute Capability 6.1
+2024-04-24 21:49:00.258898: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.259263: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1716] Found device 0 with properties: 
+pciBusID: 0000:01:00.0 name: NVIDIA GeForce GTX 1080 Ti computeCapability: 6.1
+coreClock: 1.645GHz coreCount: 28 deviceMemorySize: 10.91GiB deviceMemoryBandwidth: 451.17GiB/s
+2024-04-24 21:49:00.259290: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-04-24 21:49:00.259314: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+2024-04-24 21:49:00.259333: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcufft.so.10
+2024-04-24 21:49:00.259352: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcurand.so.10
+2024-04-24 21:49:00.259370: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusolver.so.10
+2024-04-24 21:49:00.259388: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusparse.so.10
+2024-04-24 21:49:00.259405: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+2024-04-24 21:49:00.259459: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.259808: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.260147: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1858] Adding visible gpu devices: 0
+2024-04-24 21:49:00.260174: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-04-24 21:49:00.660235: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1257] Device interconnect StreamExecutor with strength 1 edge matrix:
+2024-04-24 21:49:00.660262: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1263]      0 
+2024-04-24 21:49:00.660274: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1276] 0:   N 
+2024-04-24 21:49:00.660433: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.660834: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-04-24 21:49:00.661155: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1402] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 9862 MB memory) -> physical GPU (device: 0, name: NVIDIA GeForce GTX 1080 Ti, pci bus id: 0000:01:00.0, compute capability: 6.1)
+Using good policy maddpg and adv policy maddpg
+115
+Loading previous state...
+results/sacred/April_1tar_1.5rule_6obs_30000_updaterate20_8_epoch30/models/lstm.h5
+exists!
+Starting iterations...
+2024-04-24 21:49:01.358511: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+2024-04-24 21:49:02.725948: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+in

@@ -1,0 +1,208 @@
+{
+  "artifacts": [],
+  "command": "train",
+  "experiment": {
+    "base_dir": "F:\\SY\\pur-eva_Alstm_trajectory_6obs",
+    "dependencies": [
+      "numpy==1.18.5",
+      "sacred==0.8.1",
+      "tensorflow==2.3.1"
+    ],
+    "mainfile": "train.py",
+    "name": "train",
+    "repositories": [
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      },
+      {
+        "commit": "400102747c0f2e45ea50f4e852c34c73cf1366fd",
+        "dirty": true,
+        "url": "https://github.com/JohannesAck/tf2multiagentrl.git"
+      }
+    ],
+    "sources": [
+      [
+        "tf2marl\\__init__.py",
+        "_sources\\__init___d41d8cd98f00b204e9800998ecf8427e.py"
+      ],
+      [
+        "tf2marl\\agents\\AbstractAgent.py",
+        "_sources\\AbstractAgent_16e9bb49df15ca6cd5ee0b7461299137.py"
+      ],
+      [
+        "tf2marl\\agents\\__init__.py",
+        "_sources\\__init___9a6daa8b314d3de07ce7c22c1c12d10c.py"
+      ],
+      [
+        "tf2marl\\agents\\mad3pg.py",
+        "_sources\\mad3pg_67e18f39237730c3271ee9fb7b1c521f.py"
+      ],
+      [
+        "tf2marl\\agents\\maddpg.py",
+        "_sources\\maddpg_e0673a73b4ddc0e7275308bc462f4a56.py"
+      ],
+      [
+        "tf2marl\\agents\\masac.py",
+        "_sources\\masac_3f97fe6b8a42135ffb9f6a988a26087c.py"
+      ],
+      [
+        "tf2marl\\agents\\matd3.py",
+        "_sources\\matd3_e1189e442ef8d7d325da452af12b14ba.py"
+      ],
+      [
+        "tf2marl\\common\\__init__.py",
+        "_sources\\__init___d41d8cd98f00b204e9800998ecf8427e.py"
+      ],
+      [
+        "tf2marl\\common\\logger.py",
+        "_sources\\logger_77a420b6e45a8c7d43c9b8156ddb221a.py"
+      ],
+      [
+        "tf2marl\\common\\replay_buffer.py",
+        "_sources\\replay_buffer_c30fa086945147eb1cfe353cfcca2463.py"
+      ],
+      [
+        "tf2marl\\common\\util.py",
+        "_sources\\util_7dc340240c565a480b325a60613a6c5d.py"
+      ],
+      [
+        "tf2marl\\multiagent\\__init__.py",
+        "_sources\\__init___a6084450f160250e7253e3fdde7b290d.py"
+      ],
+      [
+        "tf2marl\\multiagent\\environment.py",
+        "_sources\\environment_d7ddcc4f6572e21a01a9f0f6f1576532.py"
+      ],
+      [
+        "train.py",
+        "_sources\\train_99ac09a0d67c9fd8918d6af7b81afb72.py"
+      ]
+    ]
+  },
+  "fail_trace": [
+    "Traceback (most recent call last):\n",
+    "  File \"E:\\Users\\admin\\Anaconda3\\envs\\tf2rl\\lib\\site-packages\\sacred\\config\\captured_function.py\", line 42, in captured_function\n    result = wrapped(*args, **kwargs)\n",
+    "  File \"F:/SY/pur-eva_Alstm_trajectory_6obs/train.py\", line 179, in train\n    new_obs_n, rew_n, done_n, info_n = env.step(action_n)\n",
+    "  File \"F:\\SY\\pur-eva_Alstm_trajectory_6obs\\tf2marl\\multiagent\\environment.py\", line 95, in step\n    obs_n.append(self._get_obs(agent))\n",
+    "  File \"F:\\SY\\pur-eva_Alstm_trajectory_6obs\\tf2marl\\multiagent\\environment.py\", line 130, in _get_obs\n    return self.observation_callback(agent, self.world).astype(np.float32)\n",
+    "  File \"F:\\SY\\pur-eva_Alstm_trajectory_6obs\\tf2marl\\multiagent\\scenarios\\pursuit.py\", line 517, in observation\n    predict_target.append(world.lstm_model.forward_pass([input_n]))\n",
+    "  File \"F:\\SY\\pur-eva_Alstm_trajectory_6obs\\tf2marl\\multiagent\\scenarios\\pursuit.py\", line 97, in forward_pass\n    y = np.matmul(h_t.numpy(), self.output_layer.weights[0].numpy()) + self.output_layer.bias.numpy()\n",
+    "ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 50 is different from 200)\n"
+  ],
+  "heartbeat": "2024-01-27T07:47:17.668768",
+  "host": {
+    "ENV": {},
+    "cpu": "Unknown",
+    "gpus": {
+      "driver_version": "496.49",
+      "gpus": [
+        {
+          "model": "NVIDIA GeForce RTX 2070 SUPER",
+          "persistence_mode": false,
+          "total_memory": 8192
+        }
+      ]
+    },
+    "hostname": "DESKTOP-K2CBB9Q",
+    "os": [
+      "Windows",
+      "Windows-10-10.0.19042-SP0"
+    ],
+    "python_version": "3.8.10"
+  },
+  "meta": {
+    "command": "train",
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [],
+      "help": false,
+      "with": false
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2024-01-27T07:47:15.960076",
+  "status": "FAILED",
+  "stop_time": "2024-01-27T07:47:17.671760"
+}

@@ -1,0 +1,39 @@
+{'exp_name': 'default', 'display': True, 'restore_fp': 'results/sacred/1tar_1.5rule_6obs_lstm_tra_15000/models', 'save_name': '1tar_1.5rule_6obs_lstm_tra_15000', 'save_rate': 10, 'scenario_name': 'pursuit', 'num_episodes': 15000, 'max_episode_len': 200, 'good_policy': 'maddpg', 'adv_policy': 'maddpg', 'lr': 0.01, 'gamma': 0.95, 'batch_size': 128, 'num_layers': 2, 'num_units': 64, 'update_rate': 100, 'critic_zero_if_done': False, 'buff_size': 1000000.0, 'tau': 0.01, 'hard_max': False, 'priori_replay': False, 'alpha': 0.6, 'beta': 0.5, 'use_target_action': True, 'policy_update_rate': 1, 'critic_action_noise_stddev': 0.0, 'action_noise_clip': 0.5, 'entropy_coeff': 0.05, 'num_atoms': 51, 'min_val': -400, 'max_val': 0, 'seed': 208345971}
+Using good policy maddpg and adv policy maddpg
+68
+Loading previous state...
+results/sacred/1tar_1.5rule_6obs_lstm_tra_15000/models\lstm.h5
+exists!
+Starting iterations...
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+E:\Users\admin\Anaconda3\envs\tf2rl\lib\site-packages\numpy\core\fromnumeric.py:3334: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+E:\Users\admin\Anaconda3\envs\tf2rl\lib\site-packages\numpy\core\_methods.py:161: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in
+in

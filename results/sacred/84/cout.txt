@@ -1,0 +1,847 @@
+INFO - train - Running command 'train'
+INFO - train - Started run with ID "84"
+{'exp_name': 'default', 'display': False, 'restore_fp': None, 'save_name': '1tar_1.5rule_6obs_lstm_tra_20000_updaterate', 'save_rate': 100, 'scenario_name': 'pursuit', 'num_episodes': 20000, 'max_episode_len': 200, 'good_policy': 'maddpg', 'adv_policy': 'maddpg', 'lr': 0.01, 'gamma': 0.95, 'batch_size': 1024, 'num_layers': 2, 'num_units': 128, 'update_rate': 100, 'critic_zero_if_done': False, 'buff_size': 1000000.0, 'tau': 0.01, 'hard_max': False, 'priori_replay': False, 'alpha': 0.6, 'beta': 0.5, 'use_target_action': True, 'policy_update_rate': 1, 'critic_action_noise_stddev': 0.0, 'action_noise_clip': 0.5, 'entropy_coeff': 0.05, 'num_atoms': 51, 'min_val': -400, 'max_val': 0, 'seed': 229239954}
+2024-02-20 23:58:27.022192: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN)to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2024-02-20 23:58:27.054534: I tensorflow/core/platform/profile_utils/cpu_utils.cc:104] CPU Frequency: 3600000000 Hz
+2024-02-20 23:58:27.054976: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x56517e7aedf0 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2024-02-20 23:58:27.054995: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version
+2024-02-20 23:58:27.115833: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.116225: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x56517e5f2790 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2024-02-20 23:58:27.116242: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA GeForce GTX 1080 Ti, Compute Capability 6.1
+2024-02-20 23:58:27.116407: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.116723: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1716] Found device 0 with properties: 
+pciBusID: 0000:01:00.0 name: NVIDIA GeForce GTX 1080 Ti computeCapability: 6.1
+coreClock: 1.645GHz coreCount: 28 deviceMemorySize: 10.91GiB deviceMemoryBandwidth: 451.17GiB/s
+2024-02-20 23:58:27.116745: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-02-20 23:58:27.116764: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+2024-02-20 23:58:27.116775: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcufft.so.10
+2024-02-20 23:58:27.116786: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcurand.so.10
+2024-02-20 23:58:27.116797: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusolver.so.10
+2024-02-20 23:58:27.116808: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcusparse.so.10
+2024-02-20 23:58:27.116817: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+2024-02-20 23:58:27.116864: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.117204: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.117499: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1858] Adding visible gpu devices: 0
+2024-02-20 23:58:27.117520: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudart.so.10.1
+2024-02-20 23:58:27.578013: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1257] Device interconnect StreamExecutor with strength 1 edge matrix:
+2024-02-20 23:58:27.578037: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1263]      0 
+2024-02-20 23:58:27.578043: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1276] 0:   N 
+2024-02-20 23:58:27.578222: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.578794: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:982] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-02-20 23:58:27.579231: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1402] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 9500 MB memory) -> physical GPU (device: 0, name: NVIDIA GeForce GTX 1080 Ti, pci bus id: 0000:01:00.0, compute capability: 6.1)
+Using good policy maddpg and adv policy maddpg
+84
+Starting iterations...
+2024-02-20 23:58:28.357684: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcublas.so.10
+2024-02-20 23:58:28.896943: I tensorflow/stream_executor/platform/default/dso_loader.cc:48] Successfully opened dynamic library libcudnn.so.7
+steps: 19999, episodes: 100, mean episode reward: -14374.079072201483, time: 250.283
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.1158614243348217
+steps: 39999, episodes: 200, mean episode reward: -14432.376824932531, time: 262.246
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.6064840595630778
+steps: 59999, episodes: 300, mean episode reward: -14477.880292415563, time: 301.395
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.6032325459678876
+steps: 79999, episodes: 400, mean episode reward: -14541.221568645084, time: 289.943
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5440275284544
+steps: 99999, episodes: 500, mean episode reward: -14576.118231342532, time: 286.349
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5886383706370462
+steps: 119999, episodes: 600, mean episode reward: -14537.423702567705, time: 252.135
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.4998727123886577
+steps: 139999, episodes: 700, mean episode reward: -14465.283115524197, time: 250.807
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5689763991171983
+steps: 159999, episodes: 800, mean episode reward: -14438.341708594411, time: 253.797
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5474295407678973
+steps: 179999, episodes: 900, mean episode reward: -14525.155358330523, time: 253.948
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5589921344352313
+steps: 199999, episodes: 1000, mean episode reward: -14425.834481257341, time: 249.037
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.583070936791473
+steps: 219999, episodes: 1100, mean episode reward: -16675.10423593735, time: 257.54
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5575320330539604
+steps: 239999, episodes: 1200, mean episode reward: -16337.355945394063, time: 262.243
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5733086303147306
+steps: 259999, episodes: 1300, mean episode reward: -15415.660514348305, time: 260.783
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5174324116247446
+steps: 279999, episodes: 1400, mean episode reward: -14662.926916612023, time: 259.938
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5776360046755231
+steps: 299999, episodes: 1500, mean episode reward: -13988.439811692058, time: 261.639
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.53527222173569
+steps: 319999, episodes: 1600, mean episode reward: -13610.979272894572, time: 260.034
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5502344522885556
+steps: 339999, episodes: 1700, mean episode reward: -13381.80867436472, time: 266.007
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5281196117188192
+steps: 359999, episodes: 1800, mean episode reward: -13118.889048814917, time: 259.504
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5083987016792453
+steps: 379999, episodes: 1900, mean episode reward: -13397.416182315043, time: 259.918
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5500483094131163
+steps: 399999, episodes: 2000, mean episode reward: -13686.309730862418, time: 263.521
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5835223855451757
+steps: 419999, episodes: 2100, mean episode reward: -13923.361687003617, time: 261.461
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.534673177227067
+steps: 439999, episodes: 2200, mean episode reward: -13772.532176140016, time: 262.93
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5408004745711699
+steps: 459999, episodes: 2300, mean episode reward: -13436.508868518067, time: 262.97
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5709212129773393
+steps: 479999, episodes: 2400, mean episode reward: -12737.170988544765, time: 262.667
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5566829669335318
+steps: 499999, episodes: 2500, mean episode reward: -12085.291373150141, time: 264.322
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.516998740402459
+steps: 519999, episodes: 2600, mean episode reward: -11447.674136724218, time: 264.355
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5616230542614782
+steps: 539999, episodes: 2700, mean episode reward: -10912.65775476356, time: 260.196
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5235340040692626
+steps: 559999, episodes: 2800, mean episode reward: -11085.116777739078, time: 266.266
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.4623114076233215
+steps: 579999, episodes: 2900, mean episode reward: -11258.590313809444, time: 265.618
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.4859028169171669
+steps: 599999, episodes: 3000, mean episode reward: -11655.85209324182, time: 261.08
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5104293485457583
+steps: 619999, episodes: 3100, mean episode reward: -11741.330567527826, time: 270.683
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5372442841289808
+steps: 639999, episodes: 3200, mean episode reward: -11741.506994813477, time: 261.157
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5627978761780787
+steps: 659999, episodes: 3300, mean episode reward: -11677.774892880494, time: 265.253
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5116652146187979
+steps: 679999, episodes: 3400, mean episode reward: -11259.700517172601, time: 266.321
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5394831595651008
+steps: 699999, episodes: 3500, mean episode reward: -10991.3586279294, time: 264.603
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.5112035758191078
+steps: 719999, episodes: 3600, mean episode reward: -10605.367059104314, time: 265.576
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.4795624851030191
+steps: 739999, episodes: 3700, mean episode reward: -9897.146875403545, time: 267.173
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.517788471603266
+steps: 759999, episodes: 3800, mean episode reward: -8837.391678371392, time: 265.256
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.4655759905349373
+steps: 779999, episodes: 3900, mean episode reward: -7015.51422852365, time: 267.067
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.442936561608105
+steps: 799999, episodes: 4000, mean episode reward: -6437.161773813966, time: 264.795
+100回合总成功围捕次数:1
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.406190742157141
+steps: 819999, episodes: 4100, mean episode reward: -6887.017482098484, time: 267.225
+100回合总成功围捕次数:1
+100回合围捕成功率:0.01
+100回合的平均预测误差:1.3224732770881007
+steps: 839999, episodes: 4200, mean episode reward: -5923.805745939406, time: 265.726
+100回合总成功围捕次数:24
+100回合围捕成功率:0.01
+100回合的平均预测误差:1.2603787725141111
+steps: 859999, episodes: 4300, mean episode reward: -5861.315326580662, time: 265.785
+100回合总成功围捕次数:22
+100回合围捕成功率:0.14
+100回合的平均预测误差:1.1173906693167415
+steps: 879999, episodes: 4400, mean episode reward: -6060.1359247300925, time: 272.246
+100回合总成功围捕次数:15
+100回合围捕成功率:0.18
+100回合的平均预测误差:1.1722162286632092
+steps: 899999, episodes: 4500, mean episode reward: -4577.473414432943, time: 265.388
+100回合总成功围捕次数:21
+100回合围捕成功率:0.15
+100回合的平均预测误差:1.202561077676429
+steps: 919999, episodes: 4600, mean episode reward: -6697.961355975005, time: 266.58
+100回合总成功围捕次数:0
+100回合围捕成功率:0.15
+100回合的平均预测误差:1.4421927688657972
+steps: 939999, episodes: 4700, mean episode reward: -5002.732212809484, time: 269.299
+100回合总成功围捕次数:7
+100回合围捕成功率:0.0
+100回合的平均预测误差:1.3493281344500703
+steps: 959999, episodes: 4800, mean episode reward: -6347.782881915713, time: 268.773
+100回合总成功围捕次数:10
+100回合围捕成功率:0.07
+100回合的平均预测误差:1.2981236349263654
+steps: 979999, episodes: 4900, mean episode reward: -5345.429633089618, time: 265.507
+100回合总成功围捕次数:36
+100回合围捕成功率:0.1
+100回合的平均预测误差:1.0646310491767375
+steps: 999999, episodes: 5000, mean episode reward: -7224.074479893387, time: 270.332
+100回合总成功围捕次数:8
+100回合围捕成功率:0.29
+100回合的平均预测误差:0.9147823937700761
+steps: 1019999, episodes: 5100, mean episode reward: -7570.622229389597, time: 270.452
+100回合总成功围捕次数:0
+100回合围捕成功率:0.08
+100回合的平均预测误差:0.8739460744816685
+steps: 1039999, episodes: 5200, mean episode reward: -6730.163152348825, time: 272.333
+100回合总成功围捕次数:0
+100回合围捕成功率:0.0
+100回合的平均预测误差:0.9895689487246131
+steps: 1059999, episodes: 5300, mean episode reward: -4291.412468279494, time: 273.875
+100回合总成功围捕次数:10
+100回合围捕成功率:0.0
+100回合的平均预测误差:0.9801734741120645
+steps: 1079999, episodes: 5400, mean episode reward: -2078.458546013829, time: 268.65
+100回合总成功围捕次数:101
+100回合围捕成功率:0.08
+100回合的平均预测误差:1.1467343150656046
+steps: 1099999, episodes: 5500, mean episode reward: -2978.3879706683, time: 270.331
+100回合总成功围捕次数:85
+100回合围捕成功率:0.46
+100回合的平均预测误差:1.2306462618071976
+steps: 1119999, episodes: 5600, mean episode reward: -2667.322812296207, time: 269.699
+100回合总成功围捕次数:44
+100回合围捕成功率:0.38
+100回合的平均预测误差:1.251682982978926
+steps: 1139999, episodes: 5700, mean episode reward: -1539.8842840930192, time: 268.154
+100回合总成功围捕次数:35
+100回合围捕成功率:0.34
+100回合的平均预测误差:1.3170719324408275
+steps: 1159999, episodes: 5800, mean episode reward: -3020.599042828915, time: 270.958
+100回合总成功围捕次数:7
+100回合围捕成功率:0.3
+100回合的平均预测误差:1.3002729186391278
+steps: 1179999, episodes: 5900, mean episode reward: -2435.670857760066, time: 271.495
+100回合总成功围捕次数:31
+100回合围捕成功率:0.07
+100回合的平均预测误差:1.3024728288019771
+steps: 1199999, episodes: 6000, mean episode reward: -2290.5369748418343, time: 270.517
+100回合总成功围捕次数:19
+100回合围捕成功率:0.23
+100回合的平均预测误差:1.3512479668405868
+steps: 1219999, episodes: 6100, mean episode reward: -2529.4577030774462, time: 274.002
+100回合总成功围捕次数:20
+100回合围捕成功率:0.17
+100回合的平均预测误差:1.3083270214212248
+steps: 1239999, episodes: 6200, mean episode reward: -1603.0814284451808, time: 273.497
+100回合总成功围捕次数:86
+100回合围捕成功率:0.19
+100回合的平均预测误差:1.3519580429490805
+steps: 1259999, episodes: 6300, mean episode reward: -1870.2320259440655, time: 272.195
+100回合总成功围捕次数:69
+100回合围捕成功率:0.54
+100回合的平均预测误差:1.4192065618960457
+steps: 1279999, episodes: 6400, mean episode reward: -1596.4676167776415, time: 270.369
+100回合总成功围捕次数:62
+100回合围捕成功率:0.44
+100回合的平均预测误差:1.441716493332032
+steps: 1299999, episodes: 6500, mean episode reward: -14.630860629091885, time: 273.019
+100回合总成功围捕次数:146
+100回合围捕成功率:0.46
+100回合的平均预测误差:1.3188715206179287
+steps: 1319999, episodes: 6600, mean episode reward: 620.4391154185882, time: 275.792
+100回合总成功围捕次数:186
+100回合围捕成功率:0.65
+100回合的平均预测误差:1.3844276895375134
+steps: 1339999, episodes: 6700, mean episode reward: 518.0640962467419, time: 274.144
+100回合总成功围捕次数:172
+100回合围捕成功率:0.79
+100回合的平均预测误差:1.3483581317440407
+steps: 1359999, episodes: 6800, mean episode reward: 243.6608170625453, time: 270.467
+100回合总成功围捕次数:187
+100回合围捕成功率:0.86
+100回合的平均预测误差:1.3734639205029016
+steps: 1379999, episodes: 6900, mean episode reward: 1150.2096511636391, time: 273.347
+100回合总成功围捕次数:181
+100回合围捕成功率:0.94
+100回合的平均预测误差:1.3782452600614865
+steps: 1399999, episodes: 7000, mean episode reward: 1122.6831477688552, time: 274.876
+100回合总成功围捕次数:185
+100回合围捕成功率:0.91
+100回合的平均预测误差:1.327889661467702
+steps: 1419999, episodes: 7100, mean episode reward: 839.7182637319376, time: 271.814
+100回合总成功围捕次数:201
+100回合围捕成功率:0.9
+100回合的平均预测误差:1.4045495163839596
+steps: 1439999, episodes: 7200, mean episode reward: 1000.9509371905059, time: 273.355
+100回合总成功围捕次数:246
+100回合围捕成功率:0.95
+100回合的平均预测误差:1.3778588755184313
+steps: 1459999, episodes: 7300, mean episode reward: 967.3622539544338, time: 273.378
+100回合总成功围捕次数:270
+100回合围捕成功率:0.89
+100回合的平均预测误差:1.3727175430363159
+steps: 1479999, episodes: 7400, mean episode reward: 324.8988620946358, time: 274.045
+100回合总成功围捕次数:211
+100回合围捕成功率:0.91
+100回合的平均预测误差:1.3805769864888526
+steps: 1499999, episodes: 7500, mean episode reward: 1169.7388828114085, time: 274.8
+100回合总成功围捕次数:294
+100回合围捕成功率:0.9
+100回合的平均预测误差:1.378119353801404
+steps: 1519999, episodes: 7600, mean episode reward: 1174.0304675531233, time: 274.213
+100回合总成功围捕次数:303
+100回合围捕成功率:0.91
+100回合的平均预测误差:1.4080364771493465
+steps: 1539999, episodes: 7700, mean episode reward: 1525.6839794938653, time: 273.597
+100回合总成功围捕次数:323
+100回合围捕成功率:0.94
+100回合的平均预测误差:1.450355055676822
+steps: 1559999, episodes: 7800, mean episode reward: 1433.5227521281863, time: 276.751
+100回合总成功围捕次数:292
+100回合围捕成功率:0.97
+100回合的平均预测误差:1.3721155874854563
+steps: 1579999, episodes: 7900, mean episode reward: 1303.6695255279046, time: 272.041
+100回合总成功围捕次数:280
+100回合围捕成功率:0.96
+100回合的平均预测误差:1.44734774650661
+steps: 1599999, episodes: 8000, mean episode reward: 1626.2360665094286, time: 280.543
+100回合总成功围捕次数:250
+100回合围捕成功率:0.98
+100回合的平均预测误差:1.374028618212029
+steps: 1619999, episodes: 8100, mean episode reward: 1910.0926481891474, time: 272.755
+100回合总成功围捕次数:265
+100回合围捕成功率:0.95
+100回合的平均预测误差:1.375994424618638
+steps: 1639999, episodes: 8200, mean episode reward: 2324.9921668400243, time: 276.226
+100回合总成功围捕次数:337
+100回合围捕成功率:0.99
+100回合的平均预测误差:1.4252018986267179
+steps: 1659999, episodes: 8300, mean episode reward: 3685.1681540867658, time: 276.987
+100回合总成功围捕次数:609
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4496023860085068
+steps: 1679999, episodes: 8400, mean episode reward: 4815.126385114303, time: 276.03
+100回合总成功围捕次数:802
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.459078867628504
+steps: 1699999, episodes: 8500, mean episode reward: 6200.639932868223, time: 277.634
+100回合总成功围捕次数:1082
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4295964556100866
+steps: 1719999, episodes: 8600, mean episode reward: 4840.725805964947, time: 276.711
+100回合总成功围捕次数:925
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4051584042185825
+steps: 1739999, episodes: 8700, mean episode reward: 715.0345057971084, time: 275.218
+100回合总成功围捕次数:465
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4329816025843412
+steps: 1759999, episodes: 8800, mean episode reward: -274.1222782234111, time: 277.39
+100回合总成功围捕次数:323
+100回合围捕成功率:0.89
+100回合的平均预测误差:1.3663258954925368
+steps: 1779999, episodes: 8900, mean episode reward: 726.0678976793049, time: 277.744
+100回合总成功围捕次数:427
+100回合围捕成功率:0.73
+100回合的平均预测误差:1.4043504763464518
+steps: 1799999, episodes: 9000, mean episode reward: 4318.161908666683, time: 275.626
+100回合总成功围捕次数:854
+100回合围捕成功率:0.88
+100回合的平均预测误差:1.399226119699634
+steps: 1819999, episodes: 9100, mean episode reward: 4517.9545111579355, time: 281.339
+100回合总成功围捕次数:845
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.427171597433146
+steps: 1839999, episodes: 9200, mean episode reward: 5545.9155890380935, time: 277.687
+100回合总成功围捕次数:973
+100回合围捕成功率:0.99
+100回合的平均预测误差:1.4551934890444274
+steps: 1859999, episodes: 9300, mean episode reward: 5303.447689710253, time: 277.79
+100回合总成功围捕次数:984
+100回合围捕成功率:0.99
+100回合的平均预测误差:1.4932626344814368
+steps: 1879999, episodes: 9400, mean episode reward: 5873.899849140969, time: 278.66
+100回合总成功围捕次数:1070
+100回合围捕成功率:0.95
+100回合的平均预测误差:1.46496458652948
+steps: 1899999, episodes: 9500, mean episode reward: 5644.591495900968, time: 279.888
+100回合总成功围捕次数:1048
+100回合围捕成功率:0.98
+100回合的平均预测误差:1.4695300326083502
+steps: 1919999, episodes: 9600, mean episode reward: 5890.7285000684515, time: 277.594
+100回合总成功围捕次数:1122
+100回合围捕成功率:0.98
+100回合的平均预测误差:1.4096022483938464
+steps: 1939999, episodes: 9700, mean episode reward: 5447.645320300052, time: 279.912
+100回合总成功围捕次数:1032
+100回合围捕成功率:0.97
+100回合的平均预测误差:1.4688111516822941
+steps: 1959999, episodes: 9800, mean episode reward: 6451.421839508546, time: 277.036
+100回合总成功围捕次数:1224
+100回合围捕成功率:0.92
+100回合的平均预测误差:1.4674694991288946
+steps: 1979999, episodes: 9900, mean episode reward: 6615.271637393382, time: 281.964
+100回合总成功围捕次数:1304
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4544678888768476
+steps: 1999999, episodes: 10000, mean episode reward: 5502.92967869991, time: 280.348
+100回合总成功围捕次数:1166
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4602470962364624
+steps: 2019999, episodes: 10100, mean episode reward: 5448.5794160241185, time: 279.343
+100回合总成功围捕次数:1151
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5003843445015312
+steps: 2039999, episodes: 10200, mean episode reward: 5906.193463200534, time: 280.808
+100回合总成功围捕次数:1263
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4819065960479332
+steps: 2059999, episodes: 10300, mean episode reward: 6051.44476501991, time: 281.41
+100回合总成功围捕次数:1288
+100回合围捕成功率:0.94
+100回合的平均预测误差:1.5240548807165706
+steps: 2079999, episodes: 10400, mean episode reward: 5993.316829822948, time: 280.075
+100回合总成功围捕次数:1275
+100回合围捕成功率:0.97
+100回合的平均预测误差:1.5189437156622276
+steps: 2099999, episodes: 10500, mean episode reward: 5550.365054541892, time: 280.598
+100回合总成功围捕次数:1211
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4561138225598083
+steps: 2119999, episodes: 10600, mean episode reward: 6020.7119132660355, time: 277.803
+100回合总成功围捕次数:1252
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5177608706008676
+steps: 2139999, episodes: 10700, mean episode reward: 5665.711017457385, time: 282.025
+100回合总成功围捕次数:1205
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5118599540570872
+steps: 2159999, episodes: 10800, mean episode reward: 5687.941587805888, time: 280.058
+100回合总成功围捕次数:1206
+100回合围捕成功率:0.99
+100回合的平均预测误差:1.5035156198353339
+steps: 2179999, episodes: 10900, mean episode reward: 5758.500626118086, time: 234.415
+100回合总成功围捕次数:1247
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5052792831419801
+steps: 2199999, episodes: 11000, mean episode reward: 5541.654307800467, time: 230.288
+100回合总成功围捕次数:1225
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4620104819197883
+steps: 2219999, episodes: 11100, mean episode reward: 5588.678529298972, time: 230.018
+100回合总成功围捕次数:1236
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.460519867651004
+steps: 2239999, episodes: 11200, mean episode reward: 6594.416440530114, time: 233.825
+100回合总成功围捕次数:1378
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5168358963028739
+steps: 2259999, episodes: 11300, mean episode reward: 6901.063878901729, time: 230.508
+100回合总成功围捕次数:1424
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.469549210426517
+steps: 2279999, episodes: 11400, mean episode reward: 6861.789170788544, time: 230.924
+100回合总成功围捕次数:1427
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4989814495439484
+steps: 2299999, episodes: 11500, mean episode reward: 7327.480154307993, time: 230.305
+100回合总成功围捕次数:1482
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4925888071129325
+steps: 2319999, episodes: 11600, mean episode reward: 7402.699656636355, time: 231.367
+100回合总成功围捕次数:1475
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4917542335567149
+steps: 2339999, episodes: 11700, mean episode reward: 6722.971926283205, time: 230.839
+100回合总成功围捕次数:1386
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.535795853828385
+steps: 2359999, episodes: 11800, mean episode reward: 6325.101311609655, time: 232.08
+100回合总成功围捕次数:1341
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4452205328254424
+steps: 2379999, episodes: 11900, mean episode reward: 6785.646616327872, time: 230.979
+100回合总成功围捕次数:1404
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4939319880058801
+steps: 2399999, episodes: 12000, mean episode reward: 7023.594986131309, time: 231.423
+100回合总成功围捕次数:1425
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4752588204680075
+steps: 2419999, episodes: 12100, mean episode reward: 6420.053402989954, time: 231.539
+100回合总成功围捕次数:1330
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4235748008667748
+steps: 2439999, episodes: 12200, mean episode reward: 6986.141478644143, time: 232.321
+100回合总成功围捕次数:1408
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4604580484640337
+steps: 2459999, episodes: 12300, mean episode reward: 7824.187968970354, time: 231.773
+100回合总成功围捕次数:1556
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4558782797513568
+steps: 2479999, episodes: 12400, mean episode reward: 7564.379525143833, time: 230.446
+100回合总成功围捕次数:1509
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4962180030549583
+steps: 2499999, episodes: 12500, mean episode reward: 7698.657430864179, time: 283.486
+100回合总成功围捕次数:1540
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5210420950408
+steps: 2519999, episodes: 12600, mean episode reward: 7253.404905111592, time: 306.6
+100回合总成功围捕次数:1500
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4987936902786003
+steps: 2539999, episodes: 12700, mean episode reward: 7352.955808277747, time: 285.958
+100回合总成功围捕次数:1492
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.473181709984614
+steps: 2559999, episodes: 12800, mean episode reward: 7538.344915620428, time: 290.149
+100回合总成功围捕次数:1538
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.460183185317387
+steps: 2579999, episodes: 12900, mean episode reward: 7651.958468558134, time: 288.353
+100回合总成功围捕次数:1535
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.436880782481014
+steps: 2599999, episodes: 13000, mean episode reward: 7380.093027043908, time: 293.092
+100回合总成功围捕次数:1507
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.469265117229468
+steps: 2619999, episodes: 13100, mean episode reward: 7100.326396426213, time: 286.353
+100回合总成功围捕次数:1457
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4382635612300205
+steps: 2639999, episodes: 13200, mean episode reward: 6609.772945417542, time: 286.675
+100回合总成功围捕次数:1364
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4956598993546344
+steps: 2659999, episodes: 13300, mean episode reward: 6915.244175744111, time: 292.784
+100回合总成功围捕次数:1412
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5321993822410997
+steps: 2679999, episodes: 13400, mean episode reward: 6547.002924843125, time: 293.693
+100回合总成功围捕次数:1372
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5068023730317242
+steps: 2699999, episodes: 13500, mean episode reward: 6720.0781309381755, time: 288.389
+100回合总成功围捕次数:1424
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4866878969194164
+steps: 2719999, episodes: 13600, mean episode reward: 6700.0517398710035, time: 292.23
+100回合总成功围捕次数:1408
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.477629894714685
+steps: 2739999, episodes: 13700, mean episode reward: 6701.519589867073, time: 289.975
+100回合总成功围捕次数:1388
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.429106056260604
+steps: 2759999, episodes: 13800, mean episode reward: 6388.6778228710655, time: 295.256
+100回合总成功围捕次数:1339
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.447205024024899
+steps: 2779999, episodes: 13900, mean episode reward: 6655.893634557174, time: 288.956
+100回合总成功围捕次数:1396
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4272120560677672
+steps: 2799999, episodes: 14000, mean episode reward: 6942.950221362304, time: 289.776
+100回合总成功围捕次数:1432
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4201958981440432
+steps: 2819999, episodes: 14100, mean episode reward: 6756.981095102598, time: 294.33
+100回合总成功围捕次数:1392
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4236922815459023
+steps: 2839999, episodes: 14200, mean episode reward: 7615.724837857134, time: 287.804
+100回合总成功围捕次数:1542
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.465129043220321
+steps: 2859999, episodes: 14300, mean episode reward: 7762.485875022136, time: 290.504
+100回合总成功围捕次数:1549
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4751445541204684
+steps: 2879999, episodes: 14400, mean episode reward: 7504.9410733216055, time: 294.002
+100回合总成功围捕次数:1491
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.494598861497653
+steps: 2899999, episodes: 14500, mean episode reward: 7411.467991352178, time: 303.581
+100回合总成功围捕次数:1494
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4487806770823926
+steps: 2919999, episodes: 14600, mean episode reward: 7112.669358476385, time: 362.869
+100回合总成功围捕次数:1471
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4088313586947276
+steps: 2939999, episodes: 14700, mean episode reward: 6810.703118646887, time: 345.982
+100回合总成功围捕次数:1442
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.3326291363788652
+steps: 2959999, episodes: 14800, mean episode reward: 7002.209829556716, time: 345.36
+100回合总成功围捕次数:1455
+100回合围捕成功率:0.99
+100回合的平均预测误差:1.4167072002255254
+steps: 2979999, episodes: 14900, mean episode reward: 6957.207843387764, time: 348.142
+100回合总成功围捕次数:1418
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4311530959719356
+steps: 2999999, episodes: 15000, mean episode reward: 7677.996108175497, time: 346.752
+100回合总成功围捕次数:1510
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.445560861585416
+steps: 3019999, episodes: 15100, mean episode reward: 7138.915128502228, time: 348.951
+100回合总成功围捕次数:1416
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.427036792340328
+steps: 3039999, episodes: 15200, mean episode reward: 7278.952584798267, time: 322.827
+100回合总成功围捕次数:1455
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5338586720032459
+steps: 3059999, episodes: 15300, mean episode reward: 7447.038245091198, time: 373.3
+100回合总成功围捕次数:1491
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4088284543328826
+steps: 3079999, episodes: 15400, mean episode reward: 7549.0493359056745, time: 347.772
+100回合总成功围捕次数:1484
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5425609257559625
+steps: 3099999, episodes: 15500, mean episode reward: 7501.310600666435, time: 312.147
+100回合总成功围捕次数:1467
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.485328019834395
+steps: 3119999, episodes: 15600, mean episode reward: 7776.85867773075, time: 297.035
+100回合总成功围捕次数:1512
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4537988860588194
+steps: 3139999, episodes: 15700, mean episode reward: 7041.494311898614, time: 290.959
+100回合总成功围捕次数:1402
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4761178414603406
+steps: 3159999, episodes: 15800, mean episode reward: 7142.085333775063, time: 294.67
+100回合总成功围捕次数:1437
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5028056647519847
+steps: 3179999, episodes: 15900, mean episode reward: 7505.551032555193, time: 293.459
+100回合总成功围捕次数:1504
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5226912177540963
+steps: 3199999, episodes: 16000, mean episode reward: 7938.770675073494, time: 292.357
+100回合总成功围捕次数:1562
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5321728407630226
+steps: 3219999, episodes: 16100, mean episode reward: 8133.448852691261, time: 298.343
+100回合总成功围捕次数:1615
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5037947613402178
+steps: 3239999, episodes: 16200, mean episode reward: 7649.120183587817, time: 297.227
+100回合总成功围捕次数:1564
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.496420387565361
+steps: 3259999, episodes: 16300, mean episode reward: 7964.701856554739, time: 293.867
+100回合总成功围捕次数:1594
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.462649062109049
+steps: 3279999, episodes: 16400, mean episode reward: 7732.065325186481, time: 295.238
+100回合总成功围捕次数:1563
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5185974430264493
+steps: 3299999, episodes: 16500, mean episode reward: 7430.867177212567, time: 298.046
+100回合总成功围捕次数:1498
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4646592327945038
+steps: 3319999, episodes: 16600, mean episode reward: 7881.958469355348, time: 296.073
+100回合总成功围捕次数:1581
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4503298736038286
+steps: 3339999, episodes: 16700, mean episode reward: 7412.621907790082, time: 292.922
+100回合总成功围捕次数:1510
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4969789807730363
+steps: 3359999, episodes: 16800, mean episode reward: 7835.4542674785, time: 296.948
+100回合总成功围捕次数:1584
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5439886598676413
+steps: 3379999, episodes: 16900, mean episode reward: 7725.8608351937555, time: 292.287
+100回合总成功围捕次数:1543
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5195276127746693
+steps: 3399999, episodes: 17000, mean episode reward: 6430.020297018995, time: 296.74
+100回合总成功围捕次数:1427
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5022525082149922
+steps: 3419999, episodes: 17100, mean episode reward: 6246.964140910408, time: 293.986
+100回合总成功围捕次数:1376
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4848538566187837
+steps: 3439999, episodes: 17200, mean episode reward: 8241.804668244675, time: 296.011
+100回合总成功围捕次数:1670
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5356101787213414
+steps: 3459999, episodes: 17300, mean episode reward: 8585.493600524765, time: 291.86
+100回合总成功围捕次数:1689
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4976386511178317
+steps: 3479999, episodes: 17400, mean episode reward: 8597.3003890647, time: 293.464
+100回合总成功围捕次数:1696
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4635922267046262
+steps: 3499999, episodes: 17500, mean episode reward: 7941.159032521315, time: 294.678
+100回合总成功围捕次数:1598
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4703859383324425
+steps: 3519999, episodes: 17600, mean episode reward: 8900.844558893028, time: 298.847
+100回合总成功围捕次数:1750
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4876748488186449
+steps: 3539999, episodes: 17700, mean episode reward: 8115.221830366288, time: 297.279
+100回合总成功围捕次数:1645
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.541090235314615
+steps: 3559999, episodes: 17800, mean episode reward: 8287.518181807902, time: 292.632
+100回合总成功围捕次数:1658
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5398165226953335
+steps: 3579999, episodes: 17900, mean episode reward: 8017.153379110804, time: 298.361
+100回合总成功围捕次数:1619
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.473064079641497
+steps: 3599999, episodes: 18000, mean episode reward: 8143.837496919148, time: 295.247
+100回合总成功围捕次数:1657
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5074106536056806
+steps: 3619999, episodes: 18100, mean episode reward: 7956.502432323699, time: 293.488
+100回合总成功围捕次数:1651
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.539332914705955
+steps: 3639999, episodes: 18200, mean episode reward: 8450.193440174264, time: 297.87
+100回合总成功围捕次数:1695
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5170433819548899
+steps: 3659999, episodes: 18300, mean episode reward: 8448.967905863128, time: 297.273
+100回合总成功围捕次数:1713
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5389235967943686
+steps: 3679999, episodes: 18400, mean episode reward: 8185.514542786315, time: 296.263
+100回合总成功围捕次数:1657
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4802925764062602
+steps: 3699999, episodes: 18500, mean episode reward: 8037.551000063284, time: 294.1
+100回合总成功围捕次数:1633
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4987879328412261
+steps: 3719999, episodes: 18600, mean episode reward: 8220.57756425088, time: 299.678
+100回合总成功围捕次数:1639
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.472537520049269
+steps: 3739999, episodes: 18700, mean episode reward: 7960.606375795278, time: 296.002
+100回合总成功围捕次数:1612
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.476987069983586
+steps: 3759999, episodes: 18800, mean episode reward: 7766.606720888416, time: 296.485
+100回合总成功围捕次数:1583
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4911724914300184
+steps: 3779999, episodes: 18900, mean episode reward: 8007.932026882767, time: 299.118
+100回合总成功围捕次数:1623
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4727593223888606
+steps: 3799999, episodes: 19000, mean episode reward: 8220.514734593538, time: 297.512
+100回合总成功围捕次数:1689
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4442823831967442
+steps: 3819999, episodes: 19100, mean episode reward: 7993.326098404988, time: 297.195
+100回合总成功围捕次数:1670
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.5236528460688858
+steps: 3839999, episodes: 19200, mean episode reward: 7906.900461689367, time: 299.708
+100回合总成功围捕次数:1647
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4598245037028588
+steps: 3859999, episodes: 19300, mean episode reward: 8322.72915143391, time: 297.655
+100回合总成功围捕次数:1682
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.489806634161887
+steps: 3879999, episodes: 19400, mean episode reward: 8422.274491579987, time: 322.201
+100回合总成功围捕次数:1694
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.447410150740622
+steps: 3899999, episodes: 19500, mean episode reward: 8553.758866224469, time: 377.17
+100回合总成功围捕次数:1688
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.418889947705846
+steps: 3919999, episodes: 19600, mean episode reward: 8256.834513099271, time: 361.388
+100回合总成功围捕次数:1643
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.488645306731213
+steps: 3939999, episodes: 19700, mean episode reward: 8271.588017437974, time: 362.084
+100回合总成功围捕次数:1670
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4521413718168124
+steps: 3959999, episodes: 19800, mean episode reward: 8758.553694405993, time: 342.523
+100回合总成功围捕次数:1713
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4985872282168602
+steps: 3979999, episodes: 19900, mean episode reward: 9192.115309327512, time: 289.416
+100回合总成功围捕次数:1771
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4463014671574108
+steps: 3999999, episodes: 20000, mean episode reward: 8575.34184384714, time: 289.943
+100回合总成功围捕次数:1674
+100回合围捕成功率:1.0
+100回合的平均预测误差:1.4781455127005323
+...Finished total of 20000 episodes in 934.541059478124 minutes.
+84
+INFO - train - Result: (array([-12920.35788888, -13823.85294958, -12974.39639942, ...,
+        11136.34898503,  11684.08030735,      0.        ]), array([[-4764.55299534, -4623.44877051, -4384.9725999 , ...,
+         3790.7667647 ,  3840.58078966,     0.        ],
+       [-4326.97270239, -4550.51839605, -4223.79208986, ...,
+         3413.64539934,  3885.33942911,     0.        ],
+       [-3828.83219115, -4649.88578302, -4365.63170966, ...,
+         3931.936821  ,  3958.16008859,     0.        ]]))
+INFO - train - Completed after 15:34:34

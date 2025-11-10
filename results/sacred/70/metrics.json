@@ -1,0 +1,46 @@
+{
+  "traning.ep_rew_ag0": {
+    "steps": [
+      199
+    ],
+    "timestamps": [
+      "2024-01-29T06:37:11.086515"
+    ],
+    "values": [
+      NaN
+    ]
+  },
+  "traning.ep_rew_ag1": {
+    "steps": [
+      199
+    ],
+    "timestamps": [
+      "2024-01-29T06:37:11.086515"
+    ],
+    "values": [
+      NaN
+    ]
+  },
+  "traning.ep_rew_ag2": {
+    "steps": [
+      199
+    ],
+    "timestamps": [
+      "2024-01-29T06:37:11.086515"
+    ],
+    "values": [
+      NaN
+    ]
+  },
+  "traning.episode_reward": {
+    "steps": [
+      199
+    ],
+    "timestamps": [
+      "2024-01-29T06:37:11.086515"
+    ],
+    "values": [
+      NaN
+    ]
+  }
+}

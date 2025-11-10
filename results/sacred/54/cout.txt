@@ -1,0 +1,120 @@
+{'exp_name': 'default', 'display': False, 'restore_fp': None, 'save_name': '1tar_1.5rule_6obs_lstm_tra_12000', 'save_rate': 10, 'scenario_name': 'pursuit', 'num_episodes': 12000, 'max_episode_len': 200, 'good_policy': 'maddpg', 'adv_policy': 'maddpg', 'lr': 0.01, 'gamma': 0.95, 'batch_size': 128, 'num_layers': 2, 'num_units': 64, 'update_rate': 100, 'critic_zero_if_done': False, 'buff_size': 1000000.0, 'tau': 0.01, 'hard_max': False, 'priori_replay': False, 'alpha': 0.6, 'beta': 0.5, 'use_target_action': True, 'policy_update_rate': 1, 'critic_action_noise_stddev': 0.0, 'action_noise_clip': 0.5, 'entropy_coeff': 0.05, 'num_atoms': 51, 'min_val': -400, 'max_val': 0, 'seed': 58878612}
+Using good policy maddpg and adv policy maddpg
+54
+Starting iterations...
+E:\Users\admin\Anaconda3\envs\tf2rl\lib\site-packages\numpy\core\fromnumeric.py:3334: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+E:\Users\admin\Anaconda3\envs\tf2rl\lib\site-packages\numpy\core\_methods.py:161: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+steps: 1999, episodes: 10, mean episode reward: -16515.082052461043, time: 23.472
+10回合总成功围捕次数:0
+100回合围捕成功率:0.0
+Mean Squared Error on Training Data: 0.003651888808235526
+Mean Squared Error on Training Data: 0.002587966388091445
+Mean Squared Error on Training Data: 0.0012625036761164665
+Mean Squared Error on Training Data: 0.016265206038951874
+Mean Squared Error on Training Data: 0.02720639295876026
+Mean Squared Error on Training Data: 0.014511789195239544
+Mean Squared Error on Training Data: 0.00048332239384762943
+Mean Squared Error on Training Data: 0.008028279058635235
+Mean Squared Error on Training Data: 0.0018225369276478887
+Mean Squared Error on Training Data: 0.00041896681068465114
+Mean Squared Error on Training Data: 0.002841601613909006
+Mean Squared Error on Training Data: 0.009281178936362267
+Mean Squared Error on Training Data: 0.005343220196664333
+Mean Squared Error on Training Data: 0.0036268860567361116
+Mean Squared Error on Training Data: 0.0016017823945730925
+Mean Squared Error on Training Data: 0.0015123429475352168
+Mean Squared Error on Training Data: 0.0018584742210805416
+Mean Squared Error on Training Data: 0.0028385824989527464
+Mean Squared Error on Training Data: 0.004972754046320915
+Mean Squared Error on Training Data: 0.0014881098177284002
+steps: 3999, episodes: 20, mean episode reward: -16860.764409489773, time: 33.453
+10回合总成功围捕次数:0
+100回合围捕成功率:0.0
+Mean Squared Error on Training Data: 0.0014537960523739457
+Mean Squared Error on Training Data: 0.0015328328590840101
+Mean Squared Error on Training Data: 0.0016289467457681894
+Mean Squared Error on Training Data: 0.004639303777366877
+Mean Squared Error on Training Data: 0.0015440094284713268
+Mean Squared Error on Training Data: 0.0027304054237902164
+Mean Squared Error on Training Data: 0.001246834173798561
+Mean Squared Error on Training Data: 0.000988433021120727
+Mean Squared Error on Training Data: 0.0010493987938389182
+Mean Squared Error on Training Data: 0.0017637304263189435
+Mean Squared Error on Training Data: 0.0017146315658465028
+Mean Squared Error on Training Data: 0.0012063009198755026
+Mean Squared Error on Training Data: 0.0021333652548491955
+Mean Squared Error on Training Data: 0.0016119057545438409
+Mean Squared Error on Training Data: 0.0016674635699018836
+Mean Squared Error on Training Data: 0.0011183462338522077
+Mean Squared Error on Training Data: 0.0015153540298342705
+Mean Squared Error on Training Data: 0.0017385041574016213
+Mean Squared Error on Training Data: 0.0010167272994294763
+Mean Squared Error on Training Data: 0.0010900812922045588
+steps: 5999, episodes: 30, mean episode reward: -16710.27975849552, time: 28.516
+10回合总成功围捕次数:0
+100回合围捕成功率:0.0
+Mean Squared Error on Training Data: 0.0011375719914212823
+Mean Squared Error on Training Data: 0.003155549056828022
+Mean Squared Error on Training Data: 0.002314063487574458
+Mean Squared Error on Training Data: 0.004695789888501167
+Mean Squared Error on Training Data: 0.002516975859180093
+Mean Squared Error on Training Data: 0.0016133903991430998
+Mean Squared Error on Training Data: 0.0015866272151470184
+Mean Squared Error on Training Data: 0.0030144855845719576
+Mean Squared Error on Training Data: 0.0015934986295178533
+Mean Squared Error on Training Data: 0.0014841516967862844
+Mean Squared Error on Training Data: 0.0018588086823001504
+Mean Squared Error on Training Data: 0.001600820804014802
+Mean Squared Error on Training Data: 0.0016979329520836473
+Mean Squared Error on Training Data: 0.001250883680768311
+Mean Squared Error on Training Data: 0.001623388729058206
+Mean Squared Error on Training Data: 0.0012409240007400513
+Mean Squared Error on Training Data: 0.0015842735301703215
+Mean Squared Error on Training Data: 0.0011346706887707114
+Mean Squared Error on Training Data: 0.0010641838889569044
+Mean Squared Error on Training Data: 0.0009974103886634111
+steps: 7999, episodes: 40, mean episode reward: -16991.197790941686, time: 29.045
+10回合总成功围捕次数:0
+100回合围捕成功率:0.0
+Mean Squared Error on Training Data: 0.001738935592584312
+Mean Squared Error on Training Data: 0.0028756684623658657
+Mean Squared Error on Training Data: 0.0015691403532400727
+Mean Squared Error on Training Data: 0.0011900181416422129
+Mean Squared Error on Training Data: 0.0012624065857380629
+Mean Squared Error on Training Data: 0.0024861502461135387
+Mean Squared Error on Training Data: 0.0014539688127115369
+Mean Squared Error on Training Data: 0.0003890967054758221
+Mean Squared Error on Training Data: 0.0016484285006299615
+Mean Squared Error on Training Data: 0.0016610869206488132
+Mean Squared Error on Training Data: 0.001454917131923139
+Mean Squared Error on Training Data: 0.001146483002230525
+Mean Squared Error on Training Data: 0.001638615969568491
+Mean Squared Error on Training Data: 0.0014366605319082737
+Mean Squared Error on Training Data: 0.005253074690699577
+Mean Squared Error on Training Data: 0.0033867608290165663
+Mean Squared Error on Training Data: 0.0015470434445887804
+Mean Squared Error on Training Data: 0.0019764776807278395
+Mean Squared Error on Training Data: 0.0016385591588914394
+Mean Squared Error on Training Data: 0.0025989855639636517
+steps: 9999, episodes: 50, mean episode reward: -16674.689026480282, time: 29.463
+10回合总成功围捕次数:0
+100回合围捕成功率:0.0
+Mean Squared Error on Training Data: 0.0014191558584570885
+Mean Squared Error on Training Data: 0.0003795165102928877
+Mean Squared Error on Training Data: 0.0011186081683263183
+Mean Squared Error on Training Data: 0.0017007847782224417
+Mean Squared Error on Training Data: 0.001499023288488388
+Mean Squared Error on Training Data: 0.001705144066363573
+Mean Squared Error on Training Data: 0.0021396479569375515
+Mean Squared Error on Training Data: 0.0026870945002883673
+Mean Squared Error on Training Data: 0.0011444669216871262
+Mean Squared Error on Training Data: 0.0014699995517730713
+Mean Squared Error on Training Data: 0.004179139621555805
+Mean Squared Error on Training Data: 0.0009632521541789174
+Mean Squared Error on Training Data: 0.0029782159253954887
+Mean Squared Error on Training Data: 0.0007866472005844116
+Mean Squared Error on Training Data: 0.0015263422392308712
+Mean Squared Error on Training Data: 0.0012873649829998612
+Mean Squared Error on Training Data: 0.0012376081431284547
